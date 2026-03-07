@@ -1,0 +1,63 @@
+# Dynamic Bulwarks – FDFk Edition
+
+> **Based on [DynamicBulwarks](https://github.com/Omnomios/DynamicBulwarks) by [Omnomios](https://github.com/Omnomios) & Hilltop. All credit for the original mission goes to them.**
+
+This is the **FDFk (Finnish Defence Forces – kunta)** community fork of the classic ArmA 3 cooperative wave-defense mission **Dynamic Bulwarks**. The fork is maintained by the spec1alsm1th / samuliel group and builds on top of the original with targeted improvements — primarily better AI behaviour via LAMBS Danger FSM integration, faction-appropriate air assets, and various gameplay fixes.
+
+---
+
+## Table of Contents
+
+| Page | Description |
+|------|-------------|
+| [[Home]] | This page – overview and quick-start |
+| [[Changelog]] | Full summary of all changes made in the FDFk fork |
+| [[In-Game Guide]] | How to play, use support items, build, and score points |
+
+---
+
+## What is Dynamic Bulwarks?
+
+Dynamic Bulwarks is a **multiplayer co-op survival / wave-defense** mission for ArmA 3. Players spawn at a dynamically selected location on the map and must defend a central **Bulwark** structure against escalating waves of hostile AI. Between waves players can scavenge loot, purchase defensive structures, call in support assets, and upgrade their loadouts.
+
+---
+
+## FDFk Fork – Key Highlights
+
+- **LAMBS Danger FSM integration** – Spawned AI groups now use randomised tactical behaviour (stealth, CQB clearing, hunting, rushing, or vanilla) instead of default ArmA pathfinding.
+- **Faction-appropriate air waves** – The original IDAP UAV drone wave has been replaced with attack helicopters that match the active enemy faction (e.g. PAVN Mi-2 for SOG Prairie Fire, Mi-24 for other factions).
+- **Faction-consistent mortar units** – Per-faction hardcoded mortar fallbacks ensure correct unit classnames across all supported mod factions.
+- **Fall damage re-enabled** – Removed an earlier override that accidentally disabled fall damage.
+- **Various upstream fixes** – Inherited bugfixes from the original Omnomios/DynamicBulwarks repository.
+
+---
+
+## Required Mods
+
+| Mod | Required / Optional | Notes |
+|-----|--------------------|---------|
+| CBA_A3 | **Required** | Community Base Addons |
+| LAMBS_Danger FSM | **Required** for AI behaviours | Falls back to vanilla AI if absent |
+| SOG Prairie Fire (CDLC) | Optional | Enables PAVN faction air assets |
+| CUP Units / Vehicles | Optional | Enables CUP faction air & mortar assets |
+| RHS (AFRF / USAF) | Optional | Enables RHS faction assets |
+
+---
+
+## Quick Start
+
+1. Subscribe to **CBA_A3** and **LAMBS_Danger** on the Steam Workshop.
+2. Load the mission from the **Multiplayer Mission Browser** – search for *"Dynamic Bulwarks – FDFk Edition"*.
+3. Adjust mission parameters in the lobby (difficulty, respawn tickets, starting gear, etc.).
+4. Survive as many waves as possible. See [[In-Game Guide]] for gameplay tips.
+
+---
+
+## Credits
+
+| Role | Person / Group |
+|------|----------------|
+| Original mission design | Omnomios & Hilltop |
+| Original repository | [Omnomios/DynamicBulwarks](https://github.com/Omnomios/DynamicBulwarks) |
+| LAMBS taskCreep integration | panzerpotato |
+| FDFk fork maintenance | spec1alsm1th, samuliel |
