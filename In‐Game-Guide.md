@@ -153,7 +153,7 @@ Spend earned points to purchase defensive structures at the build menu.
 | Special | **Hostage Rescue** | One player teleported and captured; others must rescue them (param-enabled) |
 | Special | **Bomb Defusal** | A satchel charge is planted inside the bulwark; defuse it before it detonates (param-enabled) |
 | Random (10+) | **Enemy Helicopter Attack** | Faction-appropriate EAST Mi-2 attacks the bulwark (~30% chance per wave) |
-| Random (10+) | **Enemy Rocket Strike** | Off-map EAST mortar fires 6 rounds at the bulwark (~30% chance per wave) |
+| Random (10+) | **Enemy Mortar Strike** | Off-map EAST mortar fires 6 rounds at the bulwark (~30% chance per wave) |
 
 Faction classes can be reconfigured in `editMe.sqf` to match your mod loadout.
 
@@ -222,7 +222,7 @@ Falls back to vanilla AI automatically if LAMBS_Danger is not loaded.
 - If the timer expires, a satchel charge detonates — expect full blast damage to the bulwark and nearby players.
 - Countdown warnings broadcast at 30-second intervals and a final 20-second warning.
 
-**Enemy Helicopter Attack & Rocket Strike (wave 10+):**
+**Enemy Helicopter Attack & Mortar Strike (wave 10+):**
 - Both events are random — no guaranteed trigger each wave (~30% each).
 - "ENEMY HELICOPTER!" → take cover in buildings; use Missile CAS or Predator Drone to down the Mi-2.
 - "INCOMING MORTAR FIRE!" → move immediately; mortars target the bulwark so spread out.

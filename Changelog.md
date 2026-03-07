@@ -58,7 +58,7 @@ Two new random events trigger during wave 10+ with ~30% probability each, after 
 - SOG Prairie Fire: `vn_o_air_mi2_armed` / `vn_o_air_mi2`; CUP: Mi-2 / Mi-24; RHS: Mi-2 / Mi-24V; others: vanilla CSAT attack heli.
 - Validated via `isClass` with fallback to vanilla; despawns after 120 s.
 
-**Enemy Rocket Strike**
+**Enemy Mortar Strike**
 - EAST mortar spawns off-map and fires 6 rounds at the bulwark.
 - SOG PF: VC Type 53 mortar; CUP: 2B14; RHS: 2B14 MSV; others: vanilla CSAT mortar.
 - Uses weapon's own loaded magazines (auto-fallback to vanilla 82 mm rounds); despawns after 90 s.
