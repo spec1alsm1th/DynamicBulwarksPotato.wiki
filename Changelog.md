@@ -51,6 +51,14 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ---
 
+### [Mar 7, 2026] Fix SOG Prairie Fire helicopter classnames (verified against OSAT reference mission)
+**Commit:** `0acb1ce` | **Authors:** samuliel, claude
+
+- `spawnHelicopterWave.sqf`: replaced two non-existent Mi-2 classnames (`vn_o_air_mi2_04_03`, `vn_o_air_mi2_05_04`) with the three confirmed attack variants from the OSAT reference mission: `vn_o_air_mi2_04_01`, `vn_o_air_mi2_04_02`, `vn_o_air_mi2_04_04`.
+- `airborneWave.sqf`: added the third verified transport Mi-2 variant `vn_o_air_mi2_01_03` to the SOG PF transport pool.
+
+---
+
 ### [Mar 7, 2026] Replace drone wave with faction-appropriate attack helicopters; fix mortar faction units
 **Commit:** `6e6c47c` | **Authors:** samuliel, claude
 
