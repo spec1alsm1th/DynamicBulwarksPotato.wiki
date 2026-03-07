@@ -8,6 +8,52 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 7, 2026] Weather & time params, new player supports, enemy counterattacks
+**Commit:** *(pending)* | **Authors:** samuliel, claude
+
+#### Weather & Time of Day Lobby Params
+
+**`TIME_OF_DAY` param (replaces `DAY_TIME_FROM`/`DAY_TIME_TO`)**
+- Six options: Morning (7 am), Day (12 pm), Afternoon (3 pm), Evening (7 pm), Night (2 am), Random.
+- Replaces the old two-param "earliest/latest hour" range with a single explicit selection.
+
+**`WEATHER` param (new)**
+- Six options: Clear, Overcast, Rainy, Foggy, Storm, Random.
+- Sets `setOvercast`, `setRain`, `setFog`, and `setWind` at mission start.
+- Weather fog level is preserved between waves (replaces unconditional `setFog 0` that ran every wave).
+- fogWave special wave still overrides fog to 1.0 as before.
+
+#### Player Supports (four new options)
+
+| Support | Cost | Description |
+|---------|------|-------------|
+| **Land Forces** | 2 500 pts | Spawns a 5-man friendly infantry squad that advances to and defends the bulwark. |
+| **Artillery Barrage** | 3 500 pts | Click a target — off-map WEST mortar fires 8 rounds. Red smoke marks the target. Refunded if aimed at sky. |
+| **Tank Support** | 5 000 pts | Spawns a faction-appropriate friendly tank (SOG PF: M48 Patton / M41 Walker Bulldog; vanilla: Slammer) that advances to the bulwark. |
+| **Bomb Strike** | 5 500 pts | Click a target — faction-appropriate bomber drops cluster bombs (SOG PF: F-4 Phantom / F-100 Super Sabre; vanilla: A-164). Refunded if aimed at sky. |
+
+#### Player Spawn: Map now includes Compass
+
+- `PLAYER_STARTMAP` param renamed "Start with map and compass".
+- When enabled, players now spawn with both a **map** and a **compass** (was map only).
+
+#### Enemy Counterattacks (wave 10+)
+
+Two new random events trigger during wave 10+ with ~30% probability each, after a 20–90 second delay:
+
+**Enemy Airstrike**
+- Faction-appropriate EAST jet spawns off-map and attacks the bulwark.
+- SOG Prairie Fire: MiG-19 / MiG-21 CAS variants (verified from OSAT).
+- CUP: Su-25 / MiG-29; RHS: Su-25 / MiG-29S; others: vanilla CSAT jets.
+- Validated via `isClass` with fallback to vanilla; despawns after 90 s.
+
+**Enemy Rocket Strike**
+- EAST mortar spawns off-map and fires 6 rounds at the bulwark.
+- SOG PF: VC Type 53 mortar; CUP: 2B14; RHS: 2B14 MSV; others: vanilla CSAT mortar.
+- Uses weapon's own loaded magazines (auto-fallback to vanilla 82 mm rounds); despawns after 90 s.
+
+---
+
 ### [Mar 7, 2026] Add airborne/hostage/bomb side missions, enemy optics, engineer toolkit, and bug fixes
 **Commit:** `c9e4b17` | **Authors:** samuliel, claude
 

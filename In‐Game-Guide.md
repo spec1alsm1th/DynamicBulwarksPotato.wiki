@@ -24,8 +24,10 @@ Before the mission starts, the host can adjust the following parameters in the m
 | **Respawn Tickets** | Number of respawn tickets per player |
 | **Player Start Weapon** | Toggle starting weapon on/off |
 | **Player Start NVG** | Toggle starting with night-vision goggles |
+| **Player Start Map & Compass** | Give every player a map and compass on spawn |
 | **Starter MediKits** | Number of medikits each player spawns with |
-| **Day Time From / To** | Randomised time-of-day range for the mission |
+| **Time of Day** | Mission start time: Morning/Day/Afternoon/Evening/Night/Random |
+| **Weather** | Mission weather: Clear/Overcast/Rainy/Foggy/Storm/Random |
 | **Friendly Fire** | Enable or disable friendly fire |
 | **Score: Kill / Hit / Damage** | Configure base point values |
 | **Enemy Faction** | Selects enemy unit faction (Vanilla/CUP/RHS/Apex/Contact/WS/GM/SOG PF/CSLA) |
@@ -104,9 +106,13 @@ Spend earned points to purchase defensive structures at the build menu.
 | 800 | Recon UAV | Scouts and marks enemy positions |
 | 1680 | Emergency Teleport | Instantly teleports a player to safety |
 | 1950 | Paratroopers | Drops allied infantry to assist |
-| 3850 | Missile CAS | Air strike on a target area |
+| 2500 | Land Forces | Spawns a friendly infantry squad that advances to the bulwark |
+| 3500 | Artillery Barrage | Off-map mortar fires 8 rounds on a clicked target |
+| 3850 | Missile CAS | Air strike (missiles) on a target area |
 | 4220 | Mine Cluster Shell | Deploys a minefield via artillery |
 | 4690 | Rage Stimpack | Combat stimulant for players |
+| 5000 | Tank Support | Spawns a faction-appropriate friendly tank that advances to the bulwark |
+| 5500 | Bomb Strike | Faction-appropriate bomber drops cluster bombs on a clicked target |
 | 5930 | Mind Control Gas | Turns enemies against each other |
 | 6666 | ARMAKART TM | Secret fun support |
 | 7500 | Predator Drone | Persistent armed drone vs. hostiles |
@@ -146,6 +152,8 @@ Spend earned points to purchase defensive structures at the build menu.
 | Special | **Airborne Assault** | All enemies arrive by parachute from transport helicopters (param-enabled) |
 | Special | **Hostage Rescue** | One player teleported and captured; others must rescue them (param-enabled) |
 | Special | **Bomb Defusal** | A satchel charge is planted inside the bulwark; defuse it before it detonates (param-enabled) |
+| Random (10+) | **Enemy Airstrike** | Faction-appropriate EAST jet attacks the bulwark (~30% chance per wave) |
+| Random (10+) | **Enemy Rocket Strike** | Off-map EAST mortar fires 6 rounds at the bulwark (~30% chance per wave) |
 
 Faction classes can be reconfigured in `editMe.sqf` to match your mod loadout.
 
@@ -214,6 +222,17 @@ Falls back to vanilla AI automatically if LAMBS_Danger is not loaded.
 - If the timer expires, a satchel charge detonates — expect full blast damage to the bulwark and nearby players.
 - Countdown warnings broadcast at 30-second intervals and a final 20-second warning.
 
+**Enemy Airstrike & Rocket Strike (wave 10+):**
+- Both events are random — no guaranteed trigger each wave (~30% each).
+- "ENEMY AIRSTRIKE!" → take cover in buildings; use Missile CAS or Predator Drone to down the jet.
+- "INCOMING MORTAR FIRE!" → move immediately; mortars target the bulwark so spread out.
+- Rocket strike delay is 20–60 s after wave start; airstrike delay is 30–90 s.
+
+**Artillery Barrage / Bomb Strike supports:**
+- Both require clicking a target in the world (not sky) — aimed at sky returns the support item.
+- Artillery Barrage fires an off-map mortar; effective against clustered infantry.
+- Bomb Strike uses a bomber with cluster munitions; wider area effect but more expensive.
+
 **Economy:**
-- Armoured vehicle kills give 4x point multipliers - prioritise them.
+- Armoured vehicle kills give 4x point multipliers — prioritise them.
 - Save for the Guard Tower (6000) or Modular Bunker (9500) for late-game dominance.
