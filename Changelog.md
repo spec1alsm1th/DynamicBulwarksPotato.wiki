@@ -8,6 +8,15 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 7, 2026] Fix self-revive: detect Medikit in backpack and re-enable loop
+**Commit:** *(pending)* | **Authors:** samuliel, claude
+
+- `revivePlayers.sqf`: fixed `items _x` → `items _x + backpackItems _x` so a Medikit stored in the backpack is correctly detected (previously only uniform/vest were checked).
+- `revivePlayers.sqf`: added `sleep 1` to the `while {true}` loop to prevent server CPU spin.
+- `initServer.sqf`: re-enabled `revivePlayers.sqf` (was commented out, causing the self-revive feature to be completely non-functional despite being described in the briefing).
+
+---
+
 ### [Mar 7, 2026] Replace enemy airstrike jets with Mi-2 helicopter attack
 **Commit:** e1c21e1 | **Authors:** samuliel, claude
 

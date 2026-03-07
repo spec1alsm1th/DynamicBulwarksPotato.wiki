@@ -183,6 +183,7 @@ Falls back to vanilla AI automatically if LAMBS_Danger is not loaded.
 - Each player has a set number of respawn tickets.
 - Players with medikits can revive downed teammates.
 - Each player spawns with configurable starter medikits.
+- **Self-revive:** if you are downed and have a Medikit anywhere in your inventory (uniform, vest, or backpack), you will automatically revive within ~10 seconds and the Medikit is consumed.
 
 ---
 
