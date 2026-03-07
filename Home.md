@@ -2,7 +2,7 @@
 
 > **Based on [DynamicBulwarks](https://github.com/Omnomios/DynamicBulwarks) by [Omnomios](https://github.com/Omnomios) & Hilltop. All credit for the original mission goes to them.**
 
-This is the **FDFk (Finnish Defence Forces – kunta)** community fork of the classic ArmA 3 cooperative wave-defense mission **Dynamic Bulwarks**. The fork is maintained by the spec1alsm1th / samuliel group and builds on top of the original with targeted improvements — primarily better AI behaviour via LAMBS Danger FSM integration, faction-appropriate air assets, and various gameplay fixes.
+This is the **FDFk** community fork of the classic ArmA 3 cooperative wave-defense mission **Dynamic Bulwarks**. The fork is maintained by the spec1alsm1th / samuliel / tvkamara group and builds on top of the original with targeted improvements — primarily better AI behaviour via LAMBS Danger FSM integration, faction-appropriate air assets, and various gameplay fixes.
 
 ---
 
