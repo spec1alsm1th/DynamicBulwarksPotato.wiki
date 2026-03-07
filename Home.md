@@ -27,6 +27,9 @@ Dynamic Bulwarks is a **multiplayer co-op survival / wave-defense** mission for 
 - **LAMBS Danger FSM integration** – Spawned AI groups now use randomised tactical behaviour (stealth, CQB clearing, hunting, rushing, or vanilla) instead of default ArmA pathfinding.
 - **Faction-appropriate air waves** – The original IDAP UAV drone wave has been replaced with attack helicopters that match the active enemy faction (e.g. PAVN Mi-2 for SOG Prairie Fire, Mi-24 for other factions).
 - **Faction-consistent mortar units** – Per-faction hardcoded mortar fallbacks ensure correct unit classnames across all supported mod factions.
+- **Special wave missions** – Three optional side missions selectable as lobby parameters: **Hostage Rescue** (one player captured, others must free them), **Airborne Assault** (all enemies arrive by parachute from transport helicopters), and **Bomb Defusal** (defuse a satchel charge before it detonates).
+- **Enemy optics** – Enemy infantry have a scaling chance (25–75%) of spawning with rifle optics from wave 10 onward.
+- **Engineer Toolkit param** – Optional lobby parameter that gives every player a ToolKit on spawn (required for bomb defusal and vehicle repair).
 - **Fall damage re-enabled** – Removed an earlier override that accidentally disabled fall damage.
 - **Various upstream fixes** – Inherited bugfixes from the original Omnomios/DynamicBulwarks repository.
 

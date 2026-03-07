@@ -28,6 +28,13 @@ Before the mission starts, the host can adjust the following parameters in the m
 | **Day Time From / To** | Randomised time-of-day range for the mission |
 | **Friendly Fire** | Enable or disable friendly fire |
 | **Score: Kill / Hit / Damage** | Configure base point values |
+| **Down Time** | Time between waves (0 s – 5 min, in 15-second increments) |
+| **Hostile Wave: Airborne Assault** | Enable airborne assault special waves (enemies arrive by parachute) |
+| **Hostile Wave: Hostage Rescue** | Enable hostage rescue special waves (one player taken captive) |
+| **Hostage Timer** | Time limit for hostage rescue (3/5/7 min or off) |
+| **Hostile Wave: Bomb Defusal** | Enable bomb defusal special waves (defuse a satchel charge) |
+| **Bomb Timer** | Time limit for bomb defusal (3/5/7 min) |
+| **Engineer Toolkit** | Give every player a ToolKit on spawn (enables bomb defusal and vehicle repair) |
 
 ---
 
@@ -134,6 +141,9 @@ Spend earned points to purchase defensive structures at the build menu.
 | Special | Armed cars, armour | High-value kill bonus |
 | Special | **Attack helicopters** | FDFk addition - faction-matched air assets |
 | Special | Mortars | FDFk fixed - correct faction classnames |
+| Special | **Airborne Assault** | All enemies arrive by parachute from transport helicopters (param-enabled) |
+| Special | **Hostage Rescue** | One player teleported and captured; others must rescue them (param-enabled) |
+| Special | **Bomb Defusal** | A satchel charge is planted inside the bulwark; defuse it before it detonates (param-enabled) |
 
 Faction classes can be reconfigured in `editMe.sqf` to match your mod loadout.
 
@@ -183,6 +193,24 @@ Falls back to vanilla AI automatically if LAMBS_Danger is not loaded.
 - Helicopter waves announced as "ATTACK HELICOPTERS! Incoming air attack!"
 - Use Missile CAS or Predator Drone to engage air threats.
 - Stay under hard cover during helicopter runs.
+
+**Airborne Assault (FDFk):**
+- All infantry arrives by parachute — set up defences before the wave rather than chasing spawns.
+- Vehicles and armour still arrive from ground; watch for those while dealing with paratroopers.
+- Paratroopers scatter widely — spread out to cover the perimeter or use the Recon UAV to spot landings.
+
+**Hostage Rescue (FDFk):**
+- The hostage's location is marked on the map — move fast, especially if a timer is active.
+- Guards are watching the hostage but won't immediately charge — flanking and silenced weapons work well.
+- If the timer runs out, a guard executes the hostage. Stay within 50 m of the hostage after rescue for bonus points.
+- If `ENGINEER_TOOLKIT` is disabled, the hostage won't have a ToolKit — normal respawn rules apply.
+
+**Bomb Defusal (FDFk):**
+- The bomb is guarded by 6–8 EAST soldiers — clear them before attempting defusal.
+- Any player with a **ToolKit** standing within 5 m of the bomb for **10 uninterrupted seconds** defuses it.
+- Enable the **Engineer Toolkit** lobby param to ensure all players spawn with a ToolKit.
+- If the timer expires, a satchel charge detonates — expect full blast damage to the bulwark and nearby players.
+- Countdown warnings broadcast at 30-second intervals and a final 20-second warning.
 
 **Economy:**
 - Armoured vehicle kills give 4x point multipliers - prioritise them.

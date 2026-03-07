@@ -8,6 +8,49 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 7, 2026] Add airborne/hostage/bomb side missions, enemy optics, engineer toolkit, and bug fixes
+**Commit:** `c9e4b17` | **Authors:** samuliel, claude
+
+#### New Special Wave Missions (all disabled by default, enabled per param)
+
+**Hostage Rescue** (`HOSTAGE_WAVE`)
+- One random player is teleported away from the bulwark, disarmed, and surrounded by 6–8 guards in a ring.
+- The remaining players must locate them (map marker provided) and kill all guards to rescue them.
+- On rescue: the hostage's full loadout is restored and nearby rescuers earn 50 bonus points each.
+- Configurable execution timer (`HOSTAGE_TIMER`: 3/5/7 min or off — default 5 min). A 60-second warning is broadcast when time is running out. If the timer expires, a guard executes the hostage.
+
+**Airborne Assault** (`AIRBORNE_WAVE`)
+- All enemy infantry arrives by parachute from faction-appropriate transport helicopters instead of on foot.
+- Ground infantry spawning is suppressed for the wave; vehicles and armour still spawn normally.
+- Number of helicopter passes scales with wave number (up to 8 passes); each drops 4+ troops.
+- Helicopters approach from random directions, fly over the bulwark, release troops at altitude, then exit.
+- Paratroopers remove their chutes on landing and immediately engage.
+
+**Bomb Defusal** (`BOMB_WAVE`)
+- A bomb prop is planted inside the bulwark perimeter, guarded by 6–8 EAST soldiers.
+- A countdown timer (`BOMB_TIMER`: 3/5/7 min — default 5 min) is shown with 30-second interval warnings and a final 20-second warning.
+- Any player with a **ToolKit** who stands within 5 m of the bomb for 10 uninterrupted seconds defuses it (200 bonus points to the defuser).
+- If the timer expires, a satchel charge detonates at the bomb position — full blast radius damage to the bulwark and nearby players.
+
+#### Enemy Optics
+- Enemy infantry now have a chance of spawning with a random optic on their primary weapon.
+- Probability scales from ~25% at wave 10 to 75% at wave 30+.
+- Skipped entirely during pistol-only waves. Applies to both ground infantry and airborne paratroopers.
+
+#### Engineer Toolkit (`ENGINEER_TOOLKIT`)
+- New lobby param: if enabled, every player spawns with a **ToolKit** (allows mine defusal and vehicle repair).
+- Default: disabled.
+
+#### DOWN_TIME Granularity
+- Between-wave timer expanded from 9 coarse options to **21 options in 15-second increments** (0 s – 5 min).
+
+#### Bug Fixes
+- **`onPlayerKilled.sqf`**: `bulwarkBox` is now nil-guarded. If a player dies before the bulwark spawns the script no longer errors — it safely defaults to build-phase behaviour.
+- **`initPlayerLocal.sqf`**: `waitUntil` now checks both `bulwarkCity` **and** `bulwarkBox` before reading `buildPhase`, closing a race condition that caused errors on fast first-spawns.
+- **`onPlayerRespawn.sqf`**: `waitUntil { !isNil "PLAYER_STARTMAP" }` guard added before start-item assignments (map, weapon, NVG) so they are never read before `editMe.sqf` has finished initialising.
+
+---
+
 ### [Mar 7, 2026] Replace drone wave with faction-appropriate attack helicopters; fix mortar faction units
 **Commit:** `6e6c47c` | **Authors:** samuliel, claude
 
