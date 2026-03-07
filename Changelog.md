@@ -8,6 +8,18 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 7, 2026] Replace enemy airstrike jets with Mi-2 helicopter attack
+**Commit:** e1c21e1 | **Authors:** samuliel, claude
+
+- `hostiles/enemyAirstrike.sqf`: replaced all faction jet classnames with Mi-2 helicopter variants.
+- SOG PF: `vn_o_air_mi2_armed` / `vn_o_air_mi2`; CUP: Mi-2 / Mi-24; RHS: Mi-2 / Mi-24V; CSLA: Mi-2 / Mi-24D; vanilla fallback: `O_Heli_Attack_02_F`.
+- Spawn altitude lowered from 500 m to 150 m; `flyInHeight` reduced from 300 m to 100 m.
+- Spawn distance reduced to 1000–2000 m (from 1500–2500 m).
+- Despawn timer increased from 90 s to 120 s.
+- Notification updated to **"ENEMY HELICOPTER! Incoming Mi-2 attack on the bulwark!"**
+
+---
+
 ### [Mar 7, 2026] Weather & time params, new player supports, enemy counterattacks
 **Commit:** *(pending)* | **Authors:** samuliel, claude
 
@@ -41,11 +53,10 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 Two new random events trigger during wave 10+ with ~30% probability each, after a 20–90 second delay:
 
-**Enemy Airstrike**
-- Faction-appropriate EAST jet spawns off-map and attacks the bulwark.
-- SOG Prairie Fire: MiG-19 / MiG-21 CAS variants (verified from OSAT).
-- CUP: Su-25 / MiG-29; RHS: Su-25 / MiG-29S; others: vanilla CSAT jets.
-- Validated via `isClass` with fallback to vanilla; despawns after 90 s.
+**Enemy Helicopter Attack** *(originally "Enemy Airstrike" — updated to Mi-2)*
+- Faction-appropriate EAST Mi-2 helicopter spawns off-map and attacks the bulwark.
+- SOG Prairie Fire: `vn_o_air_mi2_armed` / `vn_o_air_mi2`; CUP: Mi-2 / Mi-24; RHS: Mi-2 / Mi-24V; others: vanilla CSAT attack heli.
+- Validated via `isClass` with fallback to vanilla; despawns after 120 s.
 
 **Enemy Rocket Strike**
 - EAST mortar spawns off-map and fires 6 rounds at the bulwark.
