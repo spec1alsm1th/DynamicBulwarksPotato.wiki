@@ -25,7 +25,9 @@ Dynamic Bulwarks is a **multiplayer co-op survival / wave-defense** mission for 
 ## FDFk Fork – Key Highlights
 
 - **LAMBS Danger FSM integration** – Spawned AI groups now use randomised tactical behaviour (stealth, CQB clearing, hunting, rushing, or vanilla) instead of default ArmA pathfinding.
-- **Faction-appropriate air waves** – The original IDAP UAV drone wave has been replaced with attack helicopters that match the active enemy faction (e.g. PAVN Mi-2 for SOG Prairie Fire, Mi-24 for other factions).
+- **Full faction system** – New `HOSTILE_FACTION` and `LOOT_FACTION` lobby params let you select the enemy faction and match all spawned loot and enemy weapons to it. Supported: Vanilla, CUP, RHS, Apex, Contact, Western Sahara, Global Mobilization, S.O.G. Prairie Fire, CSLA Iron Curtain.
+- **Faction-appropriate air waves** – The original IDAP UAV drone wave has been replaced with attack helicopters that match the active enemy faction (e.g. PAVN Mi-2 for SOG Prairie Fire, Mi-24 for other factions). Supply drops and paratroopers also use faction-matched transport aircraft.
+- **Admin bulwark position picker** – Before the mission starts, the server host can click anywhere on the map to choose where the Bulwark spawns.
 - **Faction-consistent mortar units** – Per-faction hardcoded mortar fallbacks ensure correct unit classnames across all supported mod factions.
 - **Special wave missions** – Three optional side missions selectable as lobby parameters: **Hostage Rescue** (one player captured, others must free them), **Airborne Assault** (all enemies arrive by parachute from transport helicopters), and **Bomb Defusal** (defuse a satchel charge before it detonates).
 - **Enemy optics** – Enemy infantry have a scaling chance (25–75%) of spawning with rifle optics from wave 10 onward.

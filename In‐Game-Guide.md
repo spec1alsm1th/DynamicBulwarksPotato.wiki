@@ -28,6 +28,8 @@ Before the mission starts, the host can adjust the following parameters in the m
 | **Day Time From / To** | Randomised time-of-day range for the mission |
 | **Friendly Fire** | Enable or disable friendly fire |
 | **Score: Kill / Hit / Damage** | Configure base point values |
+| **Enemy Faction** | Selects enemy unit faction (Vanilla/CUP/RHS/Apex/Contact/WS/GM/SOG PF/CSLA) |
+| **Weapon, Gear & Vehicle Faction** | Filters loot to a specific faction; "Match enemy faction" auto-syncs with Enemy Faction |
 | **Down Time** | Time between waves (0 s – 5 min, in 15-second increments) |
 | **Hostile Wave: Airborne Assault** | Enable airborne assault special waves (enemies arrive by parachute) |
 | **Hostile Wave: Hostage Rescue** | Enable hostage rescue special waves (one player taken captive) |

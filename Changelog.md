@@ -67,6 +67,26 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 - Confirmed working classnames: `Contact I_F_Mortar_01_F`, `CUP CUP_O_2b14_82mm_RU`, `RHS rhs_2b14_82mm_msv`, `SOG PF vn_o_vc_static_mortar_type53`.
 - Added faction-specific ammo fallbacks in `specMortar.sqf` (VN, RHS, CUP).
 
+#### Faction System
+
+**`HOSTILE_FACTION` lobby param (new)**
+- 9-option param selecting the enemy faction: Vanilla CSAT/AAF/Viper, CUP Takistani/Russian/ChDKZ, RHS MSV/VDV/AFRF, Apex CSAT Pacific, Contact LDF, Western Sahara Tura/Sefrawi/ION, Global Mobilization East German, S.O.G. Prairie Fire PAVN/VC, CSLA Iron Curtain.
+- Drives all faction-dependent unit classnames (mortars, helicopters, etc.).
+
+**`LOOT_FACTION` lobby param (new)**
+- 8-option param filtering spawned weapons and gear to a specific faction: All loaded content, Vanilla+official DLC only, CUP, RHS, Global Mobilization, S.O.G. Prairie Fire, CSLA Iron Curtain, or **Match enemy faction** (auto-syncs to `HOSTILE_FACTION`).
+- When active, enemy infantry (regular waves and switcharoo wave) also have their weapons replaced with faction-appropriate weapons drawn from `List_Primaries`.
+
+**Faction-appropriate support aircraft**
+- `SUPPORT_AIRCRAFT` global is auto-selected at mission start by scanning `CfgVehicles` for a BLUFOR transport aircraft matching the active `HOSTILE_FACTION` prefix.
+- Supply drops and paratrooper support use this faction-matched aircraft instead of the hardcoded vanilla VTOL (`B_T_VTOL_01_vehicle_F`).
+- Falls back to vanilla VTOL if no matching aircraft is found.
+
+#### Admin Bulwark Position Picker
+- New `pickBulwarkPos.sqf`: when `BULWARK_LOCATIONS = List_SpecificPoint` (now the default), the server host/admin is shown a map prompt and can click to place the Bulwark anywhere on the map.
+- Server waits up to 5 minutes for the host to pick; a global marker (`specBulwarkLoc`) shows the chosen position to all players.
+- If the chosen position is on water the mission falls back to a random valid location.
+
 #### Other
 - Added `.gitignore` entry to exclude the `.claude/` AI session memory folder.
 
