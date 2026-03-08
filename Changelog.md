@@ -8,6 +8,35 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 8, 2026] Add three new side missions: SIGINT Jammer, VIP Extraction, Ammunition Heist
+**Commit:** *(pending)* | **Authors:** samuliel, claude
+
+Three new optional special wave missions, each enabled by a separate lobby param (all disabled by default, wave 10+).
+
+#### SIGINT Jammer (`JAMMER_WAVE`)
+- `hostiles/jammerWave.sqf`: enemy comms relay (`Box_East_Ordnance_F`) spawns 100–250m out with 6–8 guards.
+- All support menu calls blocked while jammer is alive (`jammerActive` public variable checked in `fn_support.sqf`).
+- Reinforcements (3 units) spawn every 120s if original guards are wiped before jammer falls.
+- On destruction: supports restored, 75 pts awarded to players within 150m.
+
+#### VIP Extraction (`VIP_WAVE`)
+- `hostiles/vipWave.sqf`: friendly officer (`B_officer_F`) spawns 150–350m out, immobile and unarmed, with 5–7 EAST guards approaching.
+- Phase 1 — rescue: player stands within 5m continuously for 5 seconds; progress hint shown.
+- Phase 2 — escort: VIP moves toward Bulwark; players must keep them alive. 150 pts each on extraction.
+
+#### Ammunition Heist (`AMMO_HEIST_WAVE`)
+- `hostiles/ammoHeistWave.sqf`: faction-appropriate supply truck spawns 200–400m out with 5–7 guards (added to `waveUnits` — wave cannot end until they are dead).
+- Drive truck within `BULWARK_RADIUS` of bulwark to complete: ammo cache (`Box_NATO_AmmoVeh_F`) spawns in its place, filled with a broad magazine/item selection. 100 pts each.
+- Truck destroyed: "no ammo cache" notification. Wave ends without retrieval: silent cleanup.
+
+**Other changes:**
+- `description.ext`: three new params (`JAMMER_WAVE`, `VIP_WAVE`, `AMMO_HEIST_WAVE`).
+- `bulwark/functions/fn_startWave.sqf`: wave pool entries, global init, `execVM` calls, notifications.
+- `score/functions/fn_support.sqf`: `jammerActive` guard added at top of dispatch function.
+- Wiki: params table, enemy waves table, and Tips & Tactics section updated.
+
+---
+
 ### [Mar 8, 2026] Add LAMBS AI as selectable lobby parameter
 **Commit:** `fcddf41` | **Authors:** samuliel, claude
 

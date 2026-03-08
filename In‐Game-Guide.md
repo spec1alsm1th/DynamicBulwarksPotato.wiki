@@ -30,6 +30,9 @@ Before the mission starts, the host can adjust the following parameters in the m
 | **Weather** | Mission weather: Clear/Overcast/Rainy/Foggy/Storm/Random |
 | **Friendly Fire** | Enable or disable friendly fire |
 | **LAMBS AI Behaviour** | Sets enemy squad tactics: Off / Random (20% each incl. vanilla) / CQB / Creep / Hunt / Rush. Requires [LAMBS Danger FSM](https://steamcommunity.com/sharedfiles/filedetails/?id=1858075458) + CBA_A3. Falls back to vanilla AI if mods are absent. |
+| **SIGINT Jammer** | Enable the Jammer side mission (wave 10+): enemy jammer disables the support menu until it is destroyed. |
+| **VIP Extraction** | Enable the VIP Extraction side mission (wave 10+): rescue a stranded friendly officer and escort them back to the Bulwark. |
+| **Ammunition Heist** | Enable the Ammo Heist side mission (wave 10+): steal an enemy supply truck and drive it back for a persistent ammo cache. |
 | **Score: Kill / Hit / Damage** | Configure base point values |
 | **Enemy Faction** | Selects enemy unit faction (Vanilla/CUP/RHS/Apex/Contact/WS/GM/SOG PF/CSLA) |
 | **Weapon, Gear & Vehicle Faction** | Filters loot to a specific faction; "Match enemy faction" auto-syncs with Enemy Faction |
@@ -153,6 +156,9 @@ Spend earned points to purchase defensive structures at the build menu.
 | Special | **Airborne Assault** | All enemies arrive by parachute from transport helicopters (param-enabled) |
 | Special | **Hostage Rescue** | One player teleported and captured; others must rescue them (param-enabled) |
 | Special | **Bomb Defusal** | A satchel charge is planted inside the bulwark; defuse it before it detonates (param-enabled) |
+| Special | **SIGINT Jammer** | Enemy jammer disables support menu; destroy it to restore access — reinforcements called if guards wiped (param-enabled) |
+| Special | **VIP Extraction** | Stranded friendly officer must be located, revived (5s proximity), and escorted back alive — +150 pts each on success (param-enabled) |
+| Special | **Ammunition Heist** | Enemy supply truck parked 200–400m out with guards; steal it and drive it to the Bulwark for an ammo cache — +100 pts each (param-enabled) |
 | Random (10+) | **Enemy Helicopter Attack** | Faction-appropriate EAST Mi-2 attacks the bulwark (~30% chance per wave) |
 | Random (10+) | **Enemy Mortar Strike** | Off-map EAST mortar fires 6 rounds at the bulwark (~30% chance per wave) |
 
@@ -230,6 +236,24 @@ Enemy squad tactics can be configured via the **LAMBS AI Behaviour** lobby param
 - "ENEMY HELICOPTER!" → take cover in buildings; use Missile CAS or Predator Drone to down the Mi-2.
 - "INCOMING MORTAR FIRE!" → move immediately; mortars target the bulwark so spread out.
 - Rocket strike delay is 20–60 s after wave start; helicopter attack delay is 30–90 s.
+
+**SIGINT Jammer (FDFk):**
+- Support menu is completely locked until the jammer is destroyed — prioritise it early in the wave.
+- If all guards die without the jammer falling, enemy reinforcements spawn every 120 seconds.
+- The jammer is a `Box_East_Ordnance_F` prop — sustained fire or explosives destroy it quickly.
+- Players within 150m of the jammer when it detonates earn 75 bonus points.
+
+**VIP Extraction (FDFk):**
+- VIP marker appears on map — split the team: some hold the wave while others push to extract.
+- Stand within 5m of the VIP continuously for 5 seconds to revive them (no ToolKit needed).
+- Once revived, the VIP runs toward the Bulwark — cover their flanks, enemies will engage them.
+- VIP counts as WEST side — do not grenade the area near them.
+
+**Ammunition Heist (FDFk):**
+- Guard kills count toward the wave — the wave cannot end until they are dead.
+- Once guards are clear, anyone can enter the truck and drive it back — no interaction needed.
+- Keep the truck moving: it only takes light fire to destroy. Clear a path first.
+- The delivered ammo cache persists for the rest of the mission — stock up between waves.
 
 **Artillery Barrage / Bomb Strike supports:**
 - Both require clicking a target in the world (not sky) — aimed at sky returns the support item.
