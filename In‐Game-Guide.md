@@ -29,6 +29,7 @@ Before the mission starts, the host can adjust the following parameters in the m
 | **Time of Day** | Mission start time: Morning/Day/Afternoon/Evening/Night/Random |
 | **Weather** | Mission weather: Clear/Overcast/Rainy/Foggy/Storm/Random |
 | **Friendly Fire** | Enable or disable friendly fire |
+| **LAMBS AI Behaviour** | Sets enemy squad tactics: Off / Random (20% each incl. vanilla) / CQB / Creep / Hunt / Rush. Requires [LAMBS Danger FSM](https://steamcommunity.com/sharedfiles/filedetails/?id=1858075458) + CBA_A3. Falls back to vanilla AI if mods are absent. |
 | **Score: Kill / Hit / Damage** | Configure base point values |
 | **Enemy Faction** | Selects enemy unit faction (Vanilla/CUP/RHS/Apex/Contact/WS/GM/SOG PF/CSLA) |
 | **Weapon, Gear & Vehicle Faction** | Filters loot to a specific faction; "Match enemy faction" auto-syncs with Enemy Faction |
@@ -161,19 +162,20 @@ Faction classes can be reconfigured in `editMe.sqf` to match your mod loadout.
 
 ## AI Behaviour (LAMBS)
 
-Each spawned enemy group is randomly assigned one of five tactical behaviors:
+Enemy squad tactics can be configured via the **LAMBS AI Behaviour** lobby parameter. Each spawned squad is assigned a single tactical behaviour for the duration of the wave.
 
-| Behavior | Chance | Description |
-|----------|--------|-------------|
-| **taskCreep** | 20% | Stealth approach; holds fire until ~40 m; adjusts stance by terrain |
-| **taskCQB** | 20% | Building clearing; room-by-room assault toward the Bulwark |
-| **taskHunt** | 20% | Player-tracking with flares; slower but methodical |
-| **taskRush** | 20% | Full-speed aggressive assault on player positions |
-| **Vanilla** | 20% | Standard ArmA 3 AI - no LAMBS modification |
+**Required mods:** [LAMBS Danger FSM](https://steamcommunity.com/sharedfiles/filedetails/?id=1858075458) + [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997)
 
-Falls back to vanilla AI automatically if LAMBS_Danger is not loaded.
+> If the mods are not loaded the setting is ignored and vanilla ArmA 3 AI runs as normal.
 
-**Required mods:** [LAMBS_Danger FSM](https://steamcommunity.com/sharedfiles/filedetails/?id=1858075458) + [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997)
+| Parameter value | Behaviour | Description |
+|-----------------|-----------|-------------|
+| **Off** | Vanilla | Standard ArmA 3 AI — no LAMBS modification |
+| **Random** | Mixed | Each squad rolls randomly: 20% chance of each behaviour including vanilla |
+| **CQB** | taskCQB | Building clearing; room-by-room assault toward the Bulwark |
+| **Creep** | taskCreep | Stealth approach; holds fire until ~40 m; adjusts stance by terrain |
+| **Hunt** | taskHunt | Player-tracking with flares; slower but methodical |
+| **Rush** | taskRush | Full-speed aggressive assault on player positions |
 
 ---
 
