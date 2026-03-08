@@ -160,7 +160,7 @@ Spend earned points to purchase defensive structures at the build menu.
 | Special | **VIP Extraction** | Stranded friendly officer must be located, revived (5s proximity), and escorted back alive — +150 pts each on success (param-enabled) |
 | Special | **Ammunition Heist** | Enemy supply truck parked 200–400m out with guards; steal it and drive it to the Bulwark for an ammo cache — +100 pts each (param-enabled) |
 | Random (10+) | **Enemy Helicopter Attack** | Faction-appropriate EAST Mi-2 attacks the bulwark (~30% chance per wave) |
-| Random (10+) | **Enemy Mortar Strike** | Off-map EAST mortar fires 6 rounds at the bulwark (~30% chance per wave) |
+| Random (10+) | **Enemy Indirect Fire** | 3 rounds fired at the bulwark with scatter (~30% chance per wave). SOG PF: H12 107mm rockets. All others: faction-appropriate mortar. |
 
 Faction classes can be reconfigured in `editMe.sqf` to match your mod loadout.
 
@@ -315,11 +315,11 @@ Enemy squad tactics can be configured via the **LAMBS AI Behaviour** lobby param
 - If the timer expires, a satchel charge detonates — expect full blast damage to the bulwark and nearby players.
 - Countdown warnings broadcast at 30-second intervals and a final 20-second warning.
 
-**Enemy Helicopter Attack & Mortar Strike (wave 10+):**
+**Enemy Helicopter Attack & Indirect Fire (wave 10+):**
 - Both events are random — no guaranteed trigger each wave (~30% each).
 - "ENEMY HELICOPTER!" → take cover in buildings; use Missile CAS or Predator Drone to down the Mi-2.
-- "INCOMING MORTAR FIRE!" → move immediately; mortars target the bulwark so spread out.
-- Rocket strike delay is 20–60 s after wave start; helicopter attack delay is 30–90 s.
+- "INCOMING ROCKETS!" (SOG PF) or "INCOMING MORTAR FIRE!" (other factions) → move immediately; 3 rounds scatter ±35 m around the bulwark.
+- Indirect fire delay is 20–60 s after wave start; helicopter attack delay is 30–90 s.
 
 **SIGINT Jammer (FDFk):**
 - Support menu is completely locked until the jammer is destroyed — prioritise it early in the wave.

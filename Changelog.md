@@ -8,6 +8,15 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 8, 2026] SOG PF: H12 rocket artillery replaces mortar; 3-round scatter for all factions
+**Commits:** 4139165, cc1144d | **Authors:** samuliel, claude
+
+- SOG PF (faction 7): enemy indirect fire now uses a randomly selected H12 107mm MRL (`vn_o_vc_static_h12`, `vn_o_nva_static_h12`, `vn_o_nva_65_static_h12`) instead of a mortar. Fires `vn_h12_v_12_he_mag`. Players notified with "INCOMING ROCKETS! Take cover!"
+- All factions: reduced from 6 to 3 rounds per strike.
+- Added ±35m scatter offset to the target position for all factions.
+
+---
+
 ### [Mar 8, 2026] Fix vanilla guards, missing bomb, and script errors found in testing
 **Commits:** 3dbb669, 9242986 | **Authors:** samuliel, claude
 
