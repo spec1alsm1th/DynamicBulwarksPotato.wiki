@@ -8,6 +8,34 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 8, 2026] Fix vanilla guards, missing bomb, and script errors found in testing
+**Commits:** 3dbb669, 9242986 | **Authors:** samuliel, claude
+
+#### Vanilla enemy guards in special waves (`bombWave`, `jammerWave`, `ammoHeistWave`)
+- All three special waves used hardcoded SOG PF classnames (`vn_o_nva_inf_rifleman_01`, `vn_o_vc_inf_guerrilla_01`) that do not exist; the `isClass` fallback silently spawned vanilla `O_Soldier_F` units instead.
+- Fixed by replacing per-faction switches with `selectRandom List_OPFOR`, which `lists.sqf` already builds and validates for every faction.
+
+#### Bomb not appearing in Bomb Defusal wave (`bombWave.sqf`)
+- `BIS_fnc_findSafePos` returns `[]` on steep terrain (Cam Lao Nam is hilly); `vectorAdd` on empty array produced position `[0,0,0]` (world origin, underwater), causing `createVehicle` to fail silently — no bomb spawned.
+- Fixed: added empty-result check with fallback to `getPos bulwarkBox`; relaxed gradient angle to 60° for hilly terrain. Same fallback applied to `jammerWave` and `ammoHeistWave` spawn positions.
+
+#### `areaEnforcement.sqf` — `getPos [dist, dir]` on position array
+- `bulwarkCity getPos [(BULWARK_RADIUS * 1.1)-8, _dir]` — binary `getPos` requires an object; `bulwarkCity` is a position array. Broke area enforcement entirely (players could leave freely).
+- Fixed with manual `sin/cos` position calculation.
+
+#### `vipWave.sqf` — `removeAllWeapons` wrong syntax (1,771 errors per session)
+- `_vip removeAllWeapons` is invalid; `removeAllWeapons` is unary: correct form is `removeAllWeapons _vip`. Same for `removeAllItems` and `removeAllAssignedItems`.
+
+---
+
+### [Mar 8, 2026] Add Bulwark placement instructions for host and waiting players
+**Commit:** 3b17f22 | **Authors:** samuliel, claude
+
+- `pickBulwarkPos.sqf`: show `titleText` overlay before map opens with placement guidance; formatted hint inside the map with tips; friendly confirmation message replaces raw coordinate dump.
+- `initPlayerLocal.sqf`: non-admin players now see "Waiting for host to choose the Bulwark location..." hint while blocking on `waitUntil`; hint cleared once bulwark is placed.
+
+---
+
 ### [Mar 8, 2026] Rename Recon UAV → Recon Flight
 **Commit:** 432ab09 | **Authors:** samuliel, claude
 
