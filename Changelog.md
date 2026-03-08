@@ -8,6 +8,18 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 8, 2026] Add LAMBS AI as selectable lobby parameter
+**Commit:** `fcddf41` | **Authors:** samuliel, claude
+
+- `description.ext`: added `LAMBS_AI` lobby param with six options: Off (Vanilla AI) / Random (20% each incl. vanilla) / CQB / Creep / Hunt / Rush.
+- `editMe.sqf`: reads `LAMBS_AI` param via `BIS_fnc_getParamValue`.
+- `hostiles/spawnSquad.sqf`: moved `createGroup` outside the unit loop so all units in a spawn call share one group — required for LAMBS to apply meaningful squad-level tactics. Added LAMBS task block after the loop: detects `lambs_wp` via `isClass` at runtime and applies the selected task. Gracefully skips when LAMBS Danger FSM is not loaded.
+- Wiki: updated parameters table and AI Behaviour section to document the new param.
+
+**Requires (optional):** [LAMBS Danger FSM](https://steamcommunity.com/sharedfiles/filedetails/?id=1858075458) + CBA_A3. Falls back to vanilla AI if absent.
+
+---
+
 ### [Mar 7, 2026] Fix self-revive: detect Medikit in backpack and re-enable loop
 **Commit:** *(pending)* | **Authors:** samuliel, claude
 
