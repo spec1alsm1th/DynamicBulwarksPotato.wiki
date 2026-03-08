@@ -107,7 +107,7 @@ Spend earned points to purchase defensive structures at the build menu.
 
 | Price (pts) | Item | Effect |
 |-------------|------|--------|
-| 800 | Recon UAV | Scouts and marks enemy positions |
+| 800 | Recon Flight | Observation aircraft flies over target area and marks enemy contacts for 25 seconds |
 | 1680 | Emergency Teleport | Instantly teleports a player to safety |
 | 1950 | Paratroopers | Drops allied infantry to assist |
 | 2500 | Land Forces | Spawns a friendly infantry squad that advances to the bulwark |

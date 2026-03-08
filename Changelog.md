@@ -8,6 +8,17 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 8, 2026] Rename Recon UAV → Recon Flight
+**Commit:** 432ab09 | **Authors:** samuliel, claude
+
+- Replaced the loitering UAV with a period-appropriate observation aircraft fly-over pass.
+- Faction-matched aircraft: O-1 Bird Dog (SOG Prairie Fire), DO-27 (Global Mobilization), Hummingbird (fallback).
+- Aircraft spawns 1200m from target, overflies at 120m altitude, marks all EAST contacts within 300m for 25s, then exits and despawns.
+- Sky-click refunds the support item as before.
+- New function: `supports/functions/fn_reconFlight.sqf`.
+
+---
+
 ### [Mar 8, 2026] Add three new side missions: SIGINT Jammer, VIP Extraction, Ammunition Heist
 **Commit:** *(pending)* | **Authors:** samuliel, claude
 
