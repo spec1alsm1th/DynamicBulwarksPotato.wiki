@@ -20,7 +20,7 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 ---
 
 ### [Mar 8, 2026] Add three new side missions: SIGINT Jammer, VIP Extraction, Ammunition Heist
-**Commit:** *(pending)* | **Authors:** samuliel, claude
+**Commit:** 48db0fe | **Authors:** samuliel, claude
 
 Three new optional special wave missions, each enabled by a separate lobby param (all disabled by default, wave 10+).
 
@@ -61,7 +61,7 @@ Three new optional special wave missions, each enabled by a separate lobby param
 ---
 
 ### [Mar 7, 2026] Fix self-revive: detect Medikit in backpack and re-enable loop
-**Commit:** *(pending)* | **Authors:** samuliel, claude
+**Commit:** cfb1030 | **Authors:** samuliel, claude
 
 - `revivePlayers.sqf`: fixed `items _x` → `items _x + backpackItems _x` so a Medikit stored in the backpack is correctly detected (previously only uniform/vest were checked).
 - `revivePlayers.sqf`: added `sleep 1` to the `while {true}` loop to prevent server CPU spin.
@@ -82,7 +82,7 @@ Three new optional special wave missions, each enabled by a separate lobby param
 ---
 
 ### [Mar 7, 2026] Weather & time params, new player supports, enemy counterattacks
-**Commit:** *(pending)* | **Authors:** samuliel, claude
+**Commit:** 9bc2255 | **Authors:** samuliel, claude
 
 #### Weather & Time of Day Lobby Params
 
