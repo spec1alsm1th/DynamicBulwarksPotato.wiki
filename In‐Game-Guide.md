@@ -166,6 +166,90 @@ Faction classes can be reconfigured in `editMe.sqf` to match your mod loadout.
 
 ---
 
+## Side Missions
+
+Side missions are special waves that replace a normal enemy assault. They are selected randomly from the wave pool once wave 10 is reached. Each side mission must be enabled individually in the lobby parameters before it can appear.
+
+All side missions run alongside the main wave — regular enemies still spawn unless otherwise noted.
+
+---
+
+### Airborne Assault
+**Lobby param:** Hostile Wave: Airborne Assault | **Unlocks:** Wave 10+
+
+All infantry for the wave arrives by parachute from faction-appropriate transport helicopters instead of marching in from the perimeter. Multiple helicopter passes drop soldiers across the area.
+
+- Vehicles and armour still arrive by ground.
+- Paratroopers scatter widely — cover the perimeter or use Recon Flight to spot landings early.
+- Set up defences before the wave starts rather than chasing spawns.
+
+---
+
+### Hostage Rescue
+**Lobby param:** Hostile Wave: Hostage Rescue | **Unlocks:** Wave 10+
+
+A random player is teleported out of the Bulwark and held captive at a marked location. The remaining team must fight to their position and rescue them.
+
+- Hostage location is marked on the map immediately.
+- **Rescue:** stand within **5 m** of the hostage continuously for **5 seconds** — a progress hint counts up.
+- Once rescued the hostage runs back toward the Bulwark on their own; keep them alive.
+- An optional timer can be set in the lobby — if it expires, a guard executes the hostage.
+- Staying within 50 m of the hostage after rescue earns bonus points.
+
+---
+
+### Bomb Defusal
+**Lobby param:** Hostile Wave: Bomb Defusal | **Unlocks:** Wave 10+
+
+An enemy satchel charge is planted inside the Bulwark perimeter, guarded by 6–8 soldiers. Players must neutralise the guards and defuse the bomb before it detonates.
+
+- Bomb location is marked on the map with a red **BOMB** marker.
+- **Defuse:** any player with a **ToolKit** must stand within **5 m** of the bomb for **10 uninterrupted seconds**.
+- Countdown warnings broadcast at 30-second intervals and a final 20-second warning.
+- If the timer expires the bomb detonates, dealing heavy blast damage to the Bulwark and nearby players.
+- Enable the **Engineer Toolkit** lobby param to ensure all players spawn with a ToolKit.
+
+---
+
+### SIGINT Jammer
+**Lobby param:** SIGINT Jammer | **Unlocks:** Wave 10+
+
+An enemy signal jammer is deployed 100–250 m from the Bulwark, protected by a guard detail. While the jammer is active the **entire support menu is locked** — no supports can be purchased or used.
+
+- Jammer location is marked on the map with a red triangle **JAMMER** marker.
+- Destroy the jammer (sustained fire or explosives) to restore the support menu.
+- If all guards are killed before the jammer is destroyed, enemy reinforcements arrive every **120 seconds** until it falls.
+- Players within **150 m** of the jammer when it is destroyed earn **+75 pts**.
+
+---
+
+### VIP Extraction
+**Lobby param:** VIP Extraction | **Unlocks:** Wave 10+
+
+A stranded friendly officer is located 150–350 m from the Bulwark, immobile and unarmed, with an enemy guard detail closing in.
+
+- VIP location is marked on the map.
+- **Revive:** stand within **5 m** of the VIP continuously for **5 seconds** — no ToolKit required.
+- Once revived the VIP moves toward the Bulwark under their own power — escort them and keep them alive.
+- The VIP counts as WEST side — avoid grenades and area fire near them.
+- All players earn **+150 pts** on successful extraction.
+
+---
+
+### Ammunition Heist
+**Lobby param:** Ammunition Heist | **Unlocks:** Wave 10+
+
+An enemy supply truck is parked 200–400 m from the Bulwark with a guard detail. Steal the truck and drive it back to win a persistent ammo cache for the rest of the mission.
+
+- Truck and guard positions are marked on the map with an orange **SUPPLY TRUCK** marker.
+- Guards are counted as part of the wave — the wave **cannot end** until all guards are dead.
+- Once guards are cleared, any player can enter the truck and drive it back — no interaction needed.
+- Drive within the **Bulwark Radius** of the Bulwark to complete the heist.
+- Success: a filled ammo crate spawns in place of the truck and persists for the remainder of the mission. All players earn **+100 pts**.
+- If the truck is destroyed before retrieval the heist fails — no ammo cache.
+
+---
+
 ## AI Behaviour (LAMBS)
 
 Enemy squad tactics can be configured via the **LAMBS AI Behaviour** lobby parameter. Each spawned squad is assigned a single tactical behaviour for the duration of the wave.
