@@ -13,6 +13,7 @@ This is the **FDFk** community fork of the classic ArmA 3 cooperative wave-defen
 | [[Home]] | This page – overview and quick-start |
 | [[Changelog]] | Full summary of all changes made in the FDFk fork |
 | [[In-Game Guide]] | How to play, use support items, build, and score points |
+| [[Testing Guide]] | How to test side missions and supports, and gather debug logs for bug reports |
 
 ---
 
