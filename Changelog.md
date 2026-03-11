@@ -8,6 +8,17 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 11, 2026] Fix fall damage on initial spawn and ammo drop position
+**Commit:** 36ff8aa | **Authors:** samuliel, claude | **Issues:** #3, #15
+
+#### Fall damage on initial spawn (#3)
+- `initPlayerLocal.sqf`: removed `(_this select 4) == ""` from the `HandleDamage` EH set on initial connection. The same broken condition was present in both `onPlayerRespawn.sqf` (fixed earlier) and `initPlayerLocal.sqf`, meaning new players who had never died were also immune to fall damage. Now both paths are consistent.
+
+#### Ammo supply drop position (#15)
+- `loot/spawnLoot.sqf`: replaced `bulwarkCity` with `getPos bulwarkBox` as the target for the ammo supply drop. `bulwarkCity` is the geographic centre of the search area and could be hundreds of metres away from the actual bulwark building; `getPos bulwarkBox` is the live position of the box players are defending.
+
+---
+
 ### [Mar 11, 2026] Fix typo, stairs rotation, fall damage, and enemy helicopter crash
 **Commit:** 243692e | **Authors:** samuliel, claude | **Issues:** #3, #6, #12, #14
 
