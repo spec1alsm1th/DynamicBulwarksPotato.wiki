@@ -8,6 +8,20 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 11, 2026] Fix white ramp, jammer build block, and self-revive delay
+**Commit:** 698ea3b | **Authors:** samuliel, claude | **Issues:** #2, #4, #16
+
+#### White VR ramp removed from build menu (#2)
+- `editMe.sqf`: removed `Land_VR_Slope_01_F` ("Large Ramp") from `BULWARK_BUILDITEMS`. The white VR-style ramp was visually jarring and out of place with the rest of the mission's aesthetic.
+
+#### Jammer now blocks build menu purchases (#4)
+- `bulwark/purchase.sqf`: added a `jammerActive` guard matching the one already present in `fn_support.sqf` for the support communications menu. While a SIGINT jammer wave is active, attempts to purchase build objects are now rejected with an on-screen message, fulfilling the full intended scope of the jammer disruption mechanic.
+
+#### 15-second delay before Medikit self-revive (#16)
+- `revivePlayers.sqf`: when the server detects an incapacitated player carrying a Medikit, it now spawns a 15-second countdown before triggering the self-revive, and notifies the downed player with a screen notification. If the player bleeds out or is revived by a teammate during those 15 seconds, the pending self-revive is cancelled cleanly and the flag reset.
+
+---
+
 ### [Mar 11, 2026] Fix fall damage on initial spawn and ammo drop position
 **Commit:** 36ff8aa | **Authors:** samuliel, claude | **Issues:** #3, #15
 
