@@ -8,6 +8,23 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 11, 2026] Fix typo, stairs rotation, fall damage, and enemy helicopter crash
+**Commit:** 243692e | **Authors:** samuliel, claude | **Issues:** #3, #6, #12, #14
+
+#### Friendly Fire typo (#14)
+- `description.ext`: corrected `"Freindly Fire"` → `"Friendly Fire"` in the lobby parameter title.
+
+#### Stairs placement rotation (#12)
+- `editMe.sqf`: changed `Land_GH_Stairs_F` placement rotation from `180` to `0` so the preview faces the correct direction while being held, making positioning practical.
+
+#### Fall damage post-respawn (#3)
+- `onPlayerRespawn.sqf`: removed `(_this select 4) == ""` from the `HandleDamage` EH condition. This check blocked all damage arriving without a projectile (fall damage, drowning, scripted damage) after every respawn, while players who hadn't yet died took fall damage normally — causing the reported inconsistency. Fall damage now flows through to `bis_fnc_reviveEhHandleDamage` as intended.
+
+#### Enemy helicopter crash after one salvo (#6)
+- `hostiles/enemyAirstrike.sqf`: fixed `flyInHeight` being called on the crew leader unit instead of the vehicle (`_heli flyInHeight 80`). Added `_wp setWaypointFlyInHeight 80` on the SAD waypoint to prevent the AI from diving to ground level during the attack run, which caused the helicopter to crash into terrain after firing.
+
+---
+
 ### [Mar 11, 2026] Fix points overflow, revive vest check, VIP class, and HMG faction
 **Commit:** 532b241 | **Authors:** samuliel, claude | **Issues:** #5, #8, #10, #11
 
