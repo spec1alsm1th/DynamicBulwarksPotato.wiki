@@ -8,6 +8,20 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 11, 2026] Fix defector wave units, Missile CAS aircraft, and toolkit on first spawn
+**Commit:** b9cb795 | **Authors:** samuliel, claude | **Issues:** #1, #7, #9
+
+#### Toolkit missing on first spawn (#1)
+- `initPlayerLocal.sqf`: added `ENGINEER_TOOLKIT` check so the ToolKit is given on initial connection, not only after the first death and respawn. The check in `onPlayerRespawn.sqf` was the only one, making first-life players miss their toolkit entirely.
+
+#### Missile CAS used wrong aircraft (#7)
+- `supports/functions/fn_airStrike.sqf`: replaced `SUPPORT_AIRCRAFT` (the unarmed transport VTOL) with faction-selected armed CAS jets using the same classname-validation pattern already in `fn_bombStrike.sqf`. Faction jets: SOG PF → F-4/F-100, CUP → A-10/AV-8B, RHS → A-10/F-16, fallback → `B_Plane_CAS_01_DynamicLoadout_F`.
+
+#### Defector wave spawned normal EAST units (#9)
+- `hostiles/createWave.sqf`: `defectorWave` flag now routes all infantry spawns through `DEFECTOR_CLASS` (`List_NATO`). Units are still created in EAST groups (hostile to players) but use BLUFOR/NATO models, giving the intended turncoat appearance. Previously the flag set the wave notification but spawned identical units to any normal wave.
+
+---
+
 ### [Mar 11, 2026] Fix white ramp, jammer build block, and self-revive delay
 **Commit:** 698ea3b | **Authors:** samuliel, claude | **Issues:** #2, #4, #16
 
