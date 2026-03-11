@@ -8,6 +8,35 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 11, 2026] Fix points overflow, revive vest check, VIP class, and HMG faction
+**Commit:** 532b241 | **Authors:** samuliel, claude | **Issues:** #5, #8, #10, #11
+
+#### Point system cap (#8)
+- `score/functions/fn_hit.sqf`: per-hit score is now capped at `SCORE_KILL` via `(SCORE_HIT + (SCORE_DAMAGE_BASE × dmg)) min SCORE_KILL`. A single HE round or splash hit can no longer award thousands of points regardless of damage dealt.
+
+#### Revive vest detection (#11)
+- `revivePlayers.sqf`: team-revive medikit detection now includes `vestItems _x`, so a Medikit stored in a downed player's vest pocket correctly triggers the revive (previously only uniform and backpack were checked).
+
+#### Faction-appropriate VIP officer (#5)
+- `hostiles/vipWave.sqf`: the stranded VIP officer now spawns with a faction-appropriate classname based on the `HOSTILE_FACTION` parameter:
+  - SOG PF (7): `vn_b_men_sf_officer_01`
+  - Global Mobilization (6): `gm_ge_army_rifleman_officer`
+  - CUP (1): `CUP_B_US_Soldier_Officer_Woodland`
+  - RHS (2): `rhsusf_army_rifleman_officer`
+  - Default: `B_officer_F`
+  - Double `isClass` fallback ensures graceful degradation if the mod is not loaded.
+
+#### Faction-appropriate static HMG (#10)
+- `editMe.sqf`: the Static HMG build item now uses `_hmgClass`, computed from the `HOSTILE_FACTION` parameter at load time:
+  - SOG PF (7): `vn_b_static_m2_01` (M2 Browning, Vietnam era)
+  - Global Mobilization (6): `gm_ge_army_static_mg3_high` (MG3)
+  - CUP (1): `CUP_B_M2StaticMG_US`
+  - RHS (2): `rhsusf_m2_tripod_gun_D`
+  - Default: `B_HMG_01_high_F`
+  - `isClass` fallback to vanilla HMG if the faction mod is not loaded.
+
+---
+
 ### [Mar 8, 2026] SOG PF: H12 rocket artillery replaces mortar; 3-round scatter for all factions
 **Commits:** 4139165, cc1144d | **Authors:** samuliel, claude
 

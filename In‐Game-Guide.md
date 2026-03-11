@@ -93,7 +93,7 @@ Spend earned points to purchase defensive structures at the build menu.
 | 500 | Bunker Block / H Barrier | Fortification / Blast wall |
 | 750 | Ladder | Vertical access |
 | 800 | Storage Box (small) | Equipment storage |
-| 2500 | Static HMG | Heavy weapons emplacement |
+| 2500 | Static HMG | Heavy weapons emplacement — faction-appropriate model |
 | 3000 | Small Bunker | Fortified position |
 | 4500 | Pillbox | Heavy fortification |
 | 6000 | Guard Tower | High vantage point |
@@ -128,8 +128,8 @@ Spend earned points to purchase defensive structures at the build menu.
 | Action | Points |
 |--------|--------|
 | Kill | `SCORE_KILL` (lobby configurable) |
-| Hit (non-lethal) | `SCORE_HIT` (lobby configurable) |
-| Damage dealt | Proportional to `SCORE_DAMAGE_BASE` |
+| Hit (non-lethal) | `SCORE_HIT + (SCORE_DAMAGE_BASE × damage)`, capped at `SCORE_KILL` per hit |
+| Damage dealt | Scales with `SCORE_DAMAGE_BASE` but a single hit can never award more than one kill's worth of points |
 
 **Kill point multipliers by enemy type:**
 
@@ -228,7 +228,7 @@ An enemy signal jammer is deployed 100–250 m from the Bulwark, protected by a 
 
 A stranded friendly officer is located 150–350 m from the Bulwark, immobile and unarmed, with an enemy guard detail closing in.
 
-- VIP location is marked on the map.
+- VIP location is marked on the map. The VIP officer uses a faction-appropriate classname matching the active **Enemy Faction** setting.
 - **Revive:** stand within **5 m** of the VIP continuously for **5 seconds** — no ToolKit required.
 - Once revived the VIP moves toward the Bulwark under their own power — escort them and keep them alive.
 - The VIP counts as WEST side — avoid grenades and area fire near them.
@@ -273,7 +273,7 @@ Enemy squad tactics can be configured via the **LAMBS AI Behaviour** lobby param
 
 - Players respawn after a configurable timer.
 - Each player has a set number of respawn tickets.
-- Players with medikits can revive downed teammates.
+- A helper can revive a downed teammate by transferring a **Medikit** into the downed player's inventory (uniform, vest, or backpack). The Medikit is consumed on revive.
 - Each player spawns with configurable starter medikits.
 - **Self-revive:** if you are downed and have a Medikit anywhere in your inventory (uniform, vest, or backpack), you will automatically revive within ~10 seconds and the Medikit is consumed.
 
