@@ -32,7 +32,7 @@ Dynamic Bulwarks is a **multiplayer co-op survival / wave-defense** mission for 
 - **Faction-consistent mortar units** – Per-faction hardcoded mortar fallbacks ensure correct unit classnames across all supported mod factions.
 - **Special wave missions** – Three optional side missions selectable as lobby parameters: **Hostage Rescue** (one player captured, others must free them), **Airborne Assault** (all enemies arrive by parachute from transport helicopters), and **Bomb Defusal** (defuse a satchel charge before it detonates).
 - **Enemy optics** – Enemy infantry have a scaling chance (25–75%) of spawning with rifle optics from wave 10 onward.
-- **Engineer Toolkit param** – Optional lobby parameter that gives every player a ToolKit on spawn (required for bomb defusal and vehicle repair).
+- **ToolKits in Bulwark param** – Lobby parameter (0–8) that places ToolKits in the Bulwark box at mission start for players to collect (required for bomb defusal and vehicle repair). Engineer role slots always receive one on respawn automatically.
 - **Fall damage re-enabled** – Removed an earlier override that accidentally disabled fall damage.
 - **Various upstream fixes** – Inherited bugfixes from the original Omnomios/DynamicBulwarks repository.
 

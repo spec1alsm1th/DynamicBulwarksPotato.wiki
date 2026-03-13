@@ -8,6 +8,88 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Mar 13, 2026] Fix wave-end stall, supply drop drift, build rotation, jammer marker, toolkit in box
+**Commit:** 4134b4c | **Authors:** samuliel, claude | **Issues:** #39, #31, #29, #21, #18
+
+#### Wave does not end — enemy helicopter crew ejected as orphans (#39)
+- `hostiles/enemyAirstrike.sqf`: 120 s auto-despawn now kills crew via `setDamage 1` *before* `deleteVehicle`. ArmA 3 ejects crew alive on vehicle deletion; they could become orphaned EAST units outside the group reference, keeping `EAST countSide allUnits > 0` indefinitely. Mirrors the pattern already used in `enemyRocketStrike.sqf`.
+
+#### Supply drop drifts outside bulwark due to wind (#31)
+- `supports/functions/fn_supplyDrop.sqf`: halved fly/drop altitude from 100 m to 50 m (`flyInHeight` and waypoint Z). Shorter fall time cuts wind drift by roughly half.
+
+#### Build objects rotate randomly while carried (#29)
+- `build/functions/fn_pickup.sqf`: removed `"Pelvis"` bone from `attachTo`. The Pelvis bone inherits walking animation rotations, causing held objects to tilt and spin sporadically. Root attachment is stable.
+
+#### SIGINT jammer marker shows search area, not exact position (#21)
+- `hostiles/jammerWave.sqf`: replaced exact red triangle point marker with a 120 m search ellipse (centre randomly offset 0–40 m from actual jammer) labelled **JAMMER AREA**. Players must search within the area.
+
+#### Toolkit lobby param redesigned — count in box, not on spawn (#18)
+- `description.ext`: param renamed **"ToolKits in Bulwark"**, values changed from Yes/No to 0–8 (matching the Medikit param).
+- `editMe.sqf`: `ENGINEER_TOOLKIT` is now a number (0–8), not a boolean.
+- `bulwark/createBase.sqf`: places that many ToolKits in the bulwark box at mission start.
+- `initPlayerLocal.sqf`: removed automatic toolkit-on-first-join.
+- `onPlayerRespawn.sqf`: removed `ENGINEER_TOOLKIT ||` guard; only the **Engineer** role still gets a ToolKit on respawn automatically.
+
+---
+
+### [Mar 12, 2026] Defector fix, Restart Wave, remove 3 supports, Skip Wave, wave-end and medikit fixes
+**Commits:** b992f84, 097273f, e733bae, 4025f83, 841c8d9 | **Authors:** samuliel, claude | **Issues:** #26, #32, #39
+
+#### Fix defector wave survivors at wave end (b992f84, #26)
+- `bulwark/functions/fn_endWave.sqf`: explicitly kill all remaining `waveUnits` at wave end. Defector wave uses WEST-classname units in EAST groups — these may not count toward `EAST countSide allUnits`, so the mission loop could exit while units are still alive.
+
+#### Add Restart Wave free support (b992f84)
+- `supports/functions/fn_restartLoop.sqf` (new): kills all remaining enemies, decrements `attkWave` by 1, and relaunches `missionLoop.sqf` to replay the current wave. Useful when a wave is stuck. Added to `CommunicationMenu.h`, `fn_support.sqf` dispatch, and `Functions.hpp`.
+
+#### Fix jammer spawn position (b992f84)
+- `hostiles/jammerWave.sqf`: jammer and guards now spawn **inside** the bulwark zone (15 m–80% of `BULWARK_RADIUS`) instead of 100–250 m outside it.
+
+#### Code review fixes (b992f84)
+- `missionLoop.sqf`: preserve `attkWave` on Zeus-console restart; fix `_X` (undefined) → `_x` in opening forEach.
+- `hostiles/ammoHeistWave.sqf`: define missing `_factionParam` before switch.
+- `hostiles/spawnSquad.sqf`: remove dead duplicate `hosSkill` override.
+- `build/functions/fn_drop.sqf`, `fn_place.sqf`: fix trailing comma → semicolon after `setVehiclePosition`.
+- `onPlayerRespawn.sqf`: fix `waituntil` → `waitUntil`.
+
+#### Remove Predator Drone, ARMAKART TM, Mind Control Gas; add Engineer slots (097273f)
+- Removed all three support items from `editMe.sqf`, `CommunicationMenu.h`, `fn_support.sqf`, and `Functions.hpp`.
+- `mission.sqm`: first 3 player slots changed from Survivor to **Engineer**. Engineer role always receives a ToolKit on respawn.
+
+#### Add free Skip Wave support option (e733bae)
+- `supports/functions/fn_skipWave.sqf` (new): kills all remaining EAST infantry and vehicles, ending the wave immediately. Free (0 pts), available to all players via communications menu during active waves.
+- `missionLoop.sqf`: staleness failsafe raised from 90 s to 600 s (10 minutes).
+
+#### Fix wave not ending — stuck/underground EAST units (4025f83, #39)
+- `hostiles/airborneWave.sqf`: kill heli crew before `deleteVehicle`.
+- `hostiles/enemyRocketStrike.sqf`: kill H12/mortar crew before `deleteVehicle`.
+- `hostiles/spawnHelicopterWave.sqf`: added missing 180 s auto-despawn with crew kill.
+- `missionLoop.sqf`: added staleness failsafe (90 s, later raised to 600 s) with `diag_log`.
+
+#### Fix RevByMedikit flag not cleared after self-revive (841c8d9, #32)
+- `revivePlayers.sqf`: clear `RevByMedikit` flag after Medikit self-revive completes. A player who self-revived, got downed again, and still had a Medikit would not trigger the countdown a second time.
+
+---
+
+### [Mar 11–12, 2026] Toolkit, jammer prop, publicVariable, and include path fixes
+**Commits:** 6ffb055, 4c5d361, 1f9ad46, d11ccc9, a6d260a | **Authors:** samuliel, claude | **Issues:** #18
+
+#### Broadcast ENGINEER_TOOLKIT and BULWARK_RADIUS to clients (6ffb055)
+- `initServer.sqf`: added `publicVariable` for both. Previously set server-side only, causing undefined variable errors in `onPlayerRespawn.sqf` and `loot/functions/fn_get.sqf`.
+
+#### Add toolkit to bulwark box when ENGINEER_TOOLKIT enabled (4c5d361)
+- `bulwark/createBase.sqf`: one ToolKit added to bulwark box cargo when parameter is on.
+
+#### Use satellite dish prop for SIGINT jammer (1f9ad46)
+- `hostiles/jammerWave.sqf`: switched jammer prop to `Land_SatelliteAntenna_01_F` — visually appropriate and confirmed spawnable (already used in `spawnLoot.sqf`).
+
+#### Fix jammer and bomb prop — Box_East_Ordnance_F fails in SOG PF (d11ccc9)
+- `Box_East_Ordnance_F` returns a dead object in SOG PF ("Cannot create non-ai vehicle"), causing monitoring loops to resolve the side mission instantly. Replaced with `Box_NATO_AmmoVeh_F` in both `bombWave.sqf` and `jammerWave.sqf`.
+
+#### Fix description.ext include paths for Windows (a6d260a)
+- All 12 `#include` paths changed from forward slashes to backslashes. The ArmA 3 preprocessor on Windows with `-debug` failed silently on forward-slash paths, aborting the entire `CfgFunctions` block — lobby parameters appeared blank for all clients.
+
+---
+
 ### [Mar 11, 2026] Fix defector wave units, Missile CAS aircraft, and toolkit on first spawn
 **Commit:** b9cb795 | **Authors:** samuliel, claude | **Issues:** #1, #7, #9
 

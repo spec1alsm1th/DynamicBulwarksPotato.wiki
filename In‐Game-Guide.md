@@ -42,7 +42,7 @@ Before the mission starts, the host can adjust the following parameters in the m
 | **Hostage Timer** | Time limit for hostage rescue (3/5/7 min or off) |
 | **Hostile Wave: Bomb Defusal** | Enable bomb defusal special waves (defuse a satchel charge) |
 | **Bomb Timer** | Time limit for bomb defusal (3/5/7 min) |
-| **Engineer Toolkit** | Give every player a ToolKit on spawn (enables bomb defusal and vehicle repair) |
+| **ToolKits in Bulwark** | Number of ToolKits placed in the Bulwark box at mission start (0–8). Players collect from the box. Engineer role always receives one on respawn regardless of this setting. Enables bomb defusal and vehicle repair. |
 
 ---
 
@@ -117,9 +117,7 @@ Spend earned points to purchase defensive structures at the build menu.
 | 4690 | Rage Stimpack | Combat stimulant for players |
 | 5000 | Tank Support | Spawns a faction-appropriate friendly tank that advances to the bulwark |
 | 5500 | Bomb Strike | Faction-appropriate bomber drops cluster bombs on a clicked target |
-| 5930 | Mind Control Gas | Turns enemies against each other |
-| 6666 | ARMAKART TM | Secret fun support |
-| 7500 | Predator Drone | Persistent armed drone vs. hostiles |
+| Free | Skip Wave | Kills all remaining enemies and vehicles, ending the current wave immediately. Announces the triggering player to all. |
 
 ---
 
@@ -207,7 +205,7 @@ An enemy satchel charge is planted inside the Bulwark perimeter, guarded by 6–
 - **Defuse:** any player with a **ToolKit** must stand within **5 m** of the bomb for **10 uninterrupted seconds**.
 - Countdown warnings broadcast at 30-second intervals and a final 20-second warning.
 - If the timer expires the bomb detonates, dealing heavy blast damage to the Bulwark and nearby players.
-- Enable the **Engineer Toolkit** lobby param to ensure all players spawn with a ToolKit.
+- Stock the Bulwark box with ToolKits via the **ToolKits in Bulwark** lobby param, or rely on the **Engineer** role slots which always receive one on respawn.
 
 ---
 
@@ -216,7 +214,7 @@ An enemy satchel charge is planted inside the Bulwark perimeter, guarded by 6–
 
 An enemy signal jammer is deployed 100–250 m from the Bulwark, protected by a guard detail. While the jammer is active the **entire support menu is locked** — no supports can be purchased or used.
 
-- Jammer location is marked on the map with a red triangle **JAMMER** marker.
+- Jammer location is shown as a red **JAMMER AREA** search ellipse (120 m radius) on the map — players must locate the satellite dish prop within the marked area.
 - Destroy the jammer (sustained fire or explosives) to restore the support menu.
 - If all guards are killed before the jammer is destroyed, enemy reinforcements arrive every **120 seconds** until it falls.
 - Players within **150 m** of the jammer when it is destroyed earn **+75 pts**.
@@ -306,12 +304,12 @@ Enemy squad tactics can be configured via the **LAMBS AI Behaviour** lobby param
 - The hostage's location is marked on the map — move fast, especially if a timer is active.
 - Guards are watching the hostage but won't immediately charge — flanking and silenced weapons work well.
 - If the timer runs out, a guard executes the hostage. Stay within 50 m of the hostage after rescue for bonus points.
-- If `ENGINEER_TOOLKIT` is disabled, the hostage won't have a ToolKit — normal respawn rules apply.
+- The rescued player respawns normally; a ToolKit is available from the Bulwark box if the host has stocked them.
 
 **Bomb Defusal (FDFk):**
 - The bomb is guarded by 6–8 EAST soldiers — clear them before attempting defusal.
 - Any player with a **ToolKit** standing within 5 m of the bomb for **10 uninterrupted seconds** defuses it.
-- Enable the **Engineer Toolkit** lobby param to ensure all players spawn with a ToolKit.
+- Use the **ToolKits in Bulwark** lobby param to stock the box, or rely on **Engineer** role slots which always get one on respawn.
 - If the timer expires, a satchel charge detonates — expect full blast damage to the bulwark and nearby players.
 - Countdown warnings broadcast at 30-second intervals and a final 20-second warning.
 
@@ -323,9 +321,10 @@ Enemy squad tactics can be configured via the **LAMBS AI Behaviour** lobby param
 
 **SIGINT Jammer (FDFk):**
 - Support menu is completely locked until the jammer is destroyed — prioritise it early in the wave.
+- The jammer location is shown as a red **JAMMER AREA** search ellipse; search within it to find the satellite dish prop.
 - If all guards die without the jammer falling, enemy reinforcements spawn every 120 seconds.
-- The jammer is a `Box_East_Ordnance_F` prop — sustained fire or explosives destroy it quickly.
-- Players within 150m of the jammer when it detonates earn 75 bonus points.
+- The jammer is a satellite dish prop — sustained fire or explosives destroy it quickly.
+- Players within 150 m of the jammer when it is destroyed earn 75 bonus points.
 
 **VIP Extraction (FDFk):**
 - VIP marker appears on map — split the team: some hold the wave while others push to extract.
