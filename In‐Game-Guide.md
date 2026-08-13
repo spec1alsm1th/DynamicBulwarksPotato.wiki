@@ -36,7 +36,7 @@ Before the mission starts, the host can adjust the following parameters in the m
 | **Score: Kill / Hit / Damage** | Configure base point values |
 | **Enemy Faction** | Selects enemy unit faction (Vanilla/CUP/RHS/Apex/Contact/WS/GM/SOG PF/CSLA) |
 | **Friendly Faction** | Selects the faction used for paratroop and land support reinforcements. "Match enemy faction" (default) uses the friendly side of whatever **Enemy Faction** is set to; "Northern Fronts Cold War" spawns Finnish Defence Forces instead. Does not affect defectors. |
-| **Weapon, Gear & Vehicle Faction** | Filters loot to a specific faction; "Match enemy faction" auto-syncs with Enemy Faction |
+| **Weapon, Gear & Vehicle Faction** | Filters loot to a specific faction; "Match enemy faction" auto-syncs with Enemy Faction. "Northern Fronts CW + RHS" spawns both FDF and Russian gear — pair it with Enemy Faction = RHS and Friendly Faction = Northern Fronts Cold War. |
 | **Down Time** | Time between waves (0 s – 5 min, in 15-second increments) |
 | **Hostile Wave: Airborne Assault** | Enable airborne assault special waves (enemies arrive by parachute) |
 | **Hostile Wave: Hostage Rescue** | Enable hostage rescue special waves (one player taken captive) |

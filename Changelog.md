@@ -38,6 +38,34 @@ DynBulwarks: List_Bandits=… List_OPFOR=… List_Viper=… List_INDEP=… List_
 
 ---
 
+### [Aug 13, 2026] "Northern Fronts CW + RHS" loot faction option
+**Commit:** f6ed729 | **Authors:** samuliel, claude
+
+#### New `LOOT_FACTION` value 8
+- `description.ext`: **Weapon, Gear & Vehicle Faction** gains "Northern Fronts CW + RHS". Default unchanged at 7 ("Match enemy faction").
+- Without it, running RHS enemies meant the loot filter accepted only `rhs`-prefixed classnames, so **no FDF gear appeared in buildings or supply drops** — players could only loot it off friendly casualties. The only alternative was "All loaded content", which also drags in SOG Vietnam weapons and every other loaded mod.
+- `loot/lists.sqf`: new `case 8` accepting classnames that **contain** `nfcw` or **start with** `rhs`.
+- `hostiles/lists.sqf`: matching `case 8` in the vehicle filter, RHS only — NFCW ships no armour (its sole vehicle is the `NFCW_FIN_SA150` car).
+
+#### Why a token match instead of a prefix match
+Every other loot case tests a leading prefix (`rhs`, `vn_`, `csla_`, …). NFCW gear has **no common leading prefix** — uniforms are `U_NFCW_*`, vests `V_NFCW_*`, headgear `H_NFCW_*`, gloves `G_NFCW_*`, weapons `NFCW_762_RK_62`. All 967 of its `scope = 2` `CfgWeapons` entries contain the token `NFCW`, so `case 8` uses `find` rather than `select [0,n]`.
+
+#### Known behaviour
+Enemy infantry are re-armed from the loot pool whenever `LOOT_FACTION` is non-zero (`spawnInfantry.sqf`, `spawnSquad.sqf`, `airborneWave.sqf`, `specSwticharooWave.sqf`). With the mixed pool, **RHS Russians will sometimes spawn carrying RK-62s**. This is accepted as intended — captured weapons are plausible.
+
+#### Recommended lobby combination
+| Parameter | Setting |
+|---|---|
+| Enemy Faction | RHS (MSV/VDV/AFRF) |
+| Friendly Faction | Northern Fronts Cold War (FDF, summer) |
+| Weapon, Gear & Vehicle Faction | Northern Fronts CW + RHS |
+
+Verify with `DynBulwarks: Loot faction filter = 8 (filterActive = true)` in the RPT.
+
+> Not yet play tested.
+
+---
+
 ### [Mar 13, 2026] Fix wave-end stall, supply drop drift, build rotation, jammer marker, toolkit in box
 **Commit:** 4134b4c | **Authors:** samuliel, claude | **Issues:** #39, #31, #29, #21, #18
 
