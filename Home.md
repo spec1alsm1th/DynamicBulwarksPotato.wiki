@@ -49,6 +49,7 @@ Dynamic Bulwarks is a **multiplayer co-op survival / wave-defense** mission for 
 | CUP Units / Vehicles | Optional | Enables CUP faction air & mortar assets |
 | RHS (AFRF / USAF) | Optional | Enables RHS faction assets |
 | Northern Fronts Cold War | Optional | Enables the Finnish Defence Forces **Friendly Faction** option |
+| Military Aviation | Optional | C-160 Transall for FDF supply drops and paratroops; falls back to an Mi-8 if absent |
 
 ---
 

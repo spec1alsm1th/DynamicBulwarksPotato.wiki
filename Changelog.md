@@ -8,6 +8,30 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Aug 13, 2026] C-160 supply drops, and fixes from the first NFCW play test
+**Commits:** aed8695, f00f3a1 | **Authors:** samuliel, claude
+
+#### Empty explosive loot pool spamming errors (`aed8695`)
+The first play test (Malden, `LOOT_FACTION = 8`) produced **54 errors per mission**:
+```
+Error Undefined variable in expression: _explosive
+File ...\loot\spawnLoot.sqf, line 118
+```
+`loot/lists.sqf` detects explosives by **English keywords** — `"mine"`/`"grenade"` in the displayName, `"remote"` in the classname. NFCW names its gear in Finnish, so its only mine (`NFCW_TM_65_77_Mag`, displayed as `[FIN] TM 65 77`) matched nothing. `List_Mines`, `List_Grenades` and `List_Charges` all came back empty, so `LOOT_EXPLOSIVE_POOL` was empty and `selectRandom` returned `nil`.
+
+- `loot/lists.sqf`: if all three lists are empty after filtering, rescan `CfgMagazines` unfiltered so explosives still spawn. Logs the fallback and resulting counts.
+- `loot/spawnLoot.sqf`: both `selectRandom` explosive sites now guarded with `isNil`, so an empty pool skips quietly instead of erroring once per loot position.
+
+#### FDF supply drops and paratroops now arrive in a C-160 (`f00f3a1`)
+`SUPPORT_AIRCRAFT` follows **`HOSTILE_FACTION`**, not `FRIENDLY_FACTION` — so with RHS enemies the supply box and paratroops arrived in a random RHS transport (`RHS_AN2_B` on the play test). NFCW has no transport of its own; its only aircraft are the Military Aviation compat jets, neither of which carries cargo or troops.
+
+- `hostiles/lists.sqf`: when `FRIENDLY_FACTION = 1`, `SUPPORT_AIRCRAFT` is overridden with the first available of `sab_c160_b` (**C-160 Transall**, requires Military Aviation), then `rhsgref_cdf_b_reg_Mi8amt` / `_Mi17Sh` as fallbacks. Guarded with `isClass`; falls through to the existing random pick if none are present.
+- `fn_supplyDrop.sqf`, `fn_paraTroop.sqf`: both hardcoded `animateDoor ['Door_1_source', 1]`, which the C-160 does not define — its sources are `lower_ramp` / `upper_ramp` — so cargo would have dropped through a visibly closed tail. Both now iterate the common source names. `animateDoor` on an undefined source is a silent no-op, so this is safe for every aircraft.
+
+Neither drop function uses `moveInCargo` or cargo seats — the crate and the paratroopers are created at the aircraft's position — so `transportSoldier` capacity does not constrain the choice of aircraft.
+
+> Not yet play tested.
+
 ### [Aug 13, 2026] Friendly faction parameter — Northern Fronts Cold War (FDF) support
 **Commit:** 835b511 | **Authors:** samuliel, claude
 
