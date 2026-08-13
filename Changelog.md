@@ -38,8 +38,46 @@ DynBulwarks: List_Bandits=… List_OPFOR=… List_Viper=… List_INDEP=… List_
 
 ---
 
+### [Aug 13, 2026] Loot faction 8 refined — Northern Fronts CW only, enemies keep their own weapons
+**Commit:** 325eae0 | **Authors:** samuliel, claude
+
+Refines the option added in `f6ed729` (entry below). World loot is now purely Finnish, and RHS enemies keep their native loadouts.
+
+- `loot/lists.sqf`: `case 8` narrowed to a single `nfcw` token match — the RHS branch is gone, so buildings, boxes and supply drops yield only FDF gear.
+- `loot/lists.sqf`: new **`LOOT_REARM_ENEMIES`** global, `false` for case 8. Enemies are normally re-armed from the loot pool whenever loot is filtered, which under the previous mixed pool put RK-62s in Russian hands.
+- `spawnInfantry.sqf`, `spawnSquad.sqf`, `airborneWave.sqf`, `specSwticharooWave.sqf`: all four re-arm sites respect the new global, each guarded with `isNil` so a wave firing before `loot/lists.sqf` finishes behaves as it did before. The **RANDOM_WEAPONS** parameter still overrides where it always did.
+- `hostiles/lists.sqf`: vehicle filter stays RHS-only — NFCW ships no armour, so armoured spawns remain Russian.
+- `description.ext`: option renamed to **"Northern Fronts CW (enemies keep own weapons)"**.
+
+#### Pool size warning
+NFCW has **970** `scope = 2` `CfgWeapons` entries, but they are overwhelmingly clothing — 710 uniforms, 187 vests, 37 headgear. Actual firearms number roughly **20**:
+
+| Type | Weapons |
+|---|---|
+| Rifles / SMG | RK-62, KK-62, KP-31 (+SJR), KP-44, KP-STEN, PK-26, PK-27 |
+| Bolt / sniper | TKIV-85, KIV-39, TKIV-39, KIV-91-30 |
+| Shotguns | 5 Remington variants |
+| Pistols | PIST-80, PIST-80/91, PIST-35, VPIST-43 |
+| Launchers | S-55, KES-75, KES-88, APILAS |
+
+Pistols and launchers are both present so no loot list ends up empty, but expect far less weapon variety than an RHS or vanilla pool, alongside enormous clothing variety.
+
+Uniforms, vests and headgear **are** included — those come from the same `CfgWeapons` scan, so all worn kit is Finnish.
+
+#### Backpack fallback (`e20418e`)
+NFCW's wearable Sipuli backpacks are all **`scope = 1`**, so none passed the filter. `List_Backpacks` — and with it `LOOT_STORAGE_POOL` in `editMe.sqf` — would have been empty, leaving players unable to find any backpack.
+
+- `loot/lists.sqf`: if the filtered backpack scan yields nothing, rescan `CfgVehicles` without the faction filter. Generic rather than case-8 specific, so any faction lacking backpacks benefits.
+- Logs `no backpacks passed the loot filter, falling back to unfiltered backpacks` followed by the resulting count.
+
+> Not yet play tested.
+
+---
+
 ### [Aug 13, 2026] "Northern Fronts CW + RHS" loot faction option
 **Commit:** f6ed729 | **Authors:** samuliel, claude
+
+> **Superseded by `325eae0` above** — case 8 no longer includes RHS gear, and enemies are no longer re-armed from the loot pool.
 
 #### New `LOOT_FACTION` value 8
 - `description.ext`: **Weapon, Gear & Vehicle Faction** gains "Northern Fronts CW + RHS". Default unchanged at 7 ("Match enemy faction").
