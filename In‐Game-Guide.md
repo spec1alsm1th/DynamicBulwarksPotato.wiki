@@ -35,6 +35,7 @@ Before the mission starts, the host can adjust the following parameters in the m
 | **Ammunition Heist** | Enable the Ammo Heist side mission (wave 10+): steal an enemy supply truck and drive it back for a persistent ammo cache. |
 | **Score: Kill / Hit / Damage** | Configure base point values |
 | **Enemy Faction** | Selects enemy unit faction (Vanilla/CUP/RHS/Apex/Contact/WS/GM/SOG PF/CSLA) |
+| **Friendly Faction** | Selects the faction used for paratroop and land support reinforcements. "Match enemy faction" (default) uses the friendly side of whatever **Enemy Faction** is set to; "Northern Fronts Cold War" spawns Finnish Defence Forces instead. Does not affect defectors. |
 | **Weapon, Gear & Vehicle Faction** | Filters loot to a specific faction; "Match enemy faction" auto-syncs with Enemy Faction |
 | **Down Time** | Time between waves (0 s – 5 min, in 15-second increments) |
 | **Hostile Wave: Airborne Assault** | Enable airborne assault special waves (enemies arrive by parachute) |

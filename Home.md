@@ -27,6 +27,7 @@ Dynamic Bulwarks is a **multiplayer co-op survival / wave-defense** mission for 
 
 - **LAMBS Danger FSM integration** – Spawned AI groups now use randomised tactical behaviour (stealth, CQB clearing, hunting, rushing, or vanilla) instead of default ArmA pathfinding.
 - **Full faction system** – New `HOSTILE_FACTION` and `LOOT_FACTION` lobby params let you select the enemy faction and match all spawned loot and enemy weapons to it. Supported: Vanilla, CUP, RHS, Apex, Contact, Western Sahara, Global Mobilization, S.O.G. Prairie Fire, CSLA Iron Curtain.
+- **Independent friendly faction** – A separate `FRIENDLY_FACTION` param picks the faction used for paratroop and land support reinforcements, so friendlies no longer have to match the enemy's mod. Selecting **Northern Fronts Cold War** fields Finnish Defence Forces (summer, 1980 + 1988) alongside the players — for example FDF defending against RHS Russians. Defectors deliberately stay tied to the enemy faction.
 - **Faction-appropriate air waves** – The original IDAP UAV drone wave has been replaced with attack helicopters that match the active enemy faction (e.g. PAVN Mi-2 for SOG Prairie Fire, Mi-24 for other factions). Supply drops and paratroopers also use faction-matched transport aircraft.
 - **Admin bulwark position picker** – Before the mission starts, the server host can click anywhere on the map to choose where the Bulwark spawns.
 - **Faction-consistent mortar units** – Per-faction hardcoded mortar fallbacks ensure correct unit classnames across all supported mod factions.
@@ -47,6 +48,7 @@ Dynamic Bulwarks is a **multiplayer co-op survival / wave-defense** mission for 
 | SOG Prairie Fire (CDLC) | Optional | Enables PAVN faction air assets |
 | CUP Units / Vehicles | Optional | Enables CUP faction air & mortar assets |
 | RHS (AFRF / USAF) | Optional | Enables RHS faction assets |
+| Northern Fronts Cold War | Optional | Enables the Finnish Defence Forces **Friendly Faction** option |
 
 ---
 

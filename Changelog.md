@@ -8,6 +8,36 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Aug 13, 2026] Friendly faction parameter — Northern Fronts Cold War (FDF) support
+**Commit:** 835b511 | **Authors:** samuliel, claude
+
+#### New `FRIENDLY_FACTION` lobby parameter
+- `description.ext`: new **Friendly Faction** param (`0` = match enemy faction, `1` = Northern Fronts Cold War). Default `0`, so existing behaviour is unchanged unless selected.
+- Previously the friendly unit pool (`List_NATO`) was set inside each `HOSTILE_FACTION` case, so picking RHS enemies forced RHS US Army friendlies. The two are now independent — you can run **RHS Russians as the enemy with Finnish Defence Forces as friendlies**.
+
+#### Northern Fronts Cold War unit pool
+- `hostiles/lists.sqf`: NFCW pool draws **summer groups only**, mixing both eras:
+  - `Indep >> NFCW_80 >> Infantry`, `InfantryBord`, `InfantryLocal`
+  - `Indep >> NFCW_88 >> Infantry` (the urban groups live in this category)
+- Winter (`_W`) is an `isClass` fallback per era. Since `_W` mirrors both eras exactly it should never fire; if it does, it is logged.
+- NFCW units are **side 2 (Independent)**, but the friendly spawners (`fn_paraTroop.sqf`, `fn_landForces.sqf`) already use `createGroup [WEST, true]`, and `createUnit` inherits the group's side. So FDF units fight for the players with no side plumbing, keeping their own models and loadouts.
+
+#### Defectors split off from the friendly pool
+- `hostiles/lists.sqf`: new `List_Defectors` global, captured **before** the friendly override.
+- `editMe.sqf`: `DEFECTOR_CLASS` now reads `List_Defectors` instead of `List_NATO`, so turncoats always follow **Enemy Faction** and read as defectors from the enemy's own war.
+- This also preserves the assumption behind the armour/car suppression in `createWave.sqf:56`, which exists because genuine EAST vehicle crews would engage WEST-classname defectors.
+
+#### Verifying in the RPT
+```
+DynBulwarks: FRIENDLY_FACTION 1 -> N friendly units
+DynBulwarks: List_Bandits=… List_OPFOR=… List_Viper=… List_INDEP=… List_NATO=… List_Defectors=…
+```
+`List_NATO` and `List_Defectors` should differ once **Friendly Faction** is set to NFCW. If the first line reports `produced no units`, NFCW is not loading and the previous `List_NATO` is kept.
+
+> Not yet play tested.
+
+---
+
 ### [Mar 13, 2026] Fix wave-end stall, supply drop drift, build rotation, jammer marker, toolkit in box
 **Commit:** 4134b4c | **Authors:** samuliel, claude | **Issues:** #39, #31, #29, #21, #18
 
