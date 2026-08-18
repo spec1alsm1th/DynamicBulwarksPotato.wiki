@@ -8,6 +8,76 @@ This page documents all changes made in the **FDFk fork** of Dynamic Bulwarks on
 
 ## FDFk Changes
 
+### [Aug 18, 2026] v1.1.1 — empty loot pools and unverified faction classnames
+**Commit:** 86131b6 | **Tag:** `v1.1.1` | **Authors:** samuliel, claude
+
+Found by auditing the server RPT logs rather than by play test.
+
+#### Loot weapon and apparel pools could end up empty
+`loot/lists.sqf` already fell back to an unfiltered scan when a loot faction produced no **backpacks** or no **explosives**, but weapons and apparel were missed. Choosing a loot faction whose mod is not installed left those pools empty, and `selectRandom` on an empty array returns `nil`, so every loot spawn in every building threw. The 2026-08-14 log carried **444** `Undefined variable: _weapon` plus **217** `_clothes` errors from `loot/spawnLoot.sqf`.
+
+- `loot/lists.sqf`: if `List_Primaries + List_Secondaries + List_Launchers` is empty after filtering, rescan `CfgWeapons` unfiltered. Same for hats/uniforms/vests/glasses. Both log the fallback and resulting counts.
+
+#### Faction lookups used classnames that do not exist
+Verified by extracting the installed mod PBOs and converting their configs — not guessed:
+
+- **CUP has no `CUP_O_TK` faction at all.** `cup_creatures_people_military_taki.pbo` ships no `CfgGroups`, so the Takistani *army* has no group entries. The old test failed silently and every CUP game fell through to the CfgVehicles prefix scan. Now tries `CUP_O_TK` → `CUP_O_TK_MILITIA` → `CUP_O_TK_INS`.
+- **The CUP US faction is `CUP_B_US_Army`**, not `CUP_B_US`, so `List_NATO` was also empty on CUP games.
+- **RHS SAF east faction is `rhssaf_faction_army_opfor`**; `rhssaf_faction_army` is Independent, and `rhssaf_faction_airforce` does not exist.
+- `ENEMY_GEAR_FACTION` now falls back to the same `_scanInfantryBySide` prefix scan `HOSTILE_FACTION` uses, so a wrong or changed faction name degrades to a working unit list instead of the parameter silently doing nothing.
+
+> **Still unverifiable:** S.O.G. Prairie Fire is a Creator DLC shipping encrypted `.ebo` files that no extractor or CfgConvert can read, so its `CfgGroups` names remain unknown. `"DynBulwarks: SOG Prairie Fire CfgGroups not found"` will keep appearing in the RPT on every start — harmless, since the `vn_o_` prefix scan behind it has been producing correct PAVN/VC units all along. Global Mobilization and CSLA are in the same position.
+
+---
+
+### [Aug 18, 2026] v1.1.0 — loot and enemy gear pools split
+**Commit:** 775bc56 | **Tags:** `v1.1.0`, `bulwark-fdk-2026.08.18` | **Authors:** samuliel, claude
+
+Requested by Keimo. The old **Weapon, Gear & Vehicle Faction** parameter did three jobs at once: it filtered world loot, filtered enemy vehicles, *and* re-armed enemies from the loot pool. Splitting it apart makes each choice independent.
+
+#### `LOOT_FACTION` → "Lootable Weapons & Gear"
+Retitled and narrowed to a single job: what players can find in the world. Values unchanged, default still 7 ("Match enemy faction"). The `(enemies keep own weapons)` suffix on option 8 is gone because that is now true of every option.
+
+#### New `ENEMY_GEAR_FACTION` — "Enemy Weapons, Gear & Vehicles"
+Sets which faction enemy infantry and vehicles come from, independently of the loot pool. 16 options: Match enemy faction (default), All loaded content, Vanilla + official DLC, CUP (all / Takistani / Russian / ChDKZ), RHS (all / AFRF / USAF / GREF / SAF), Global Mobilization, S.O.G. Prairie Fire, CSLA Iron Curtain, Northern Fronts CW.
+
+- **Units** come from the chosen faction's `CfgGroups` entry, so every unit keeps its own config loadout — this is what preserves role kit.
+- **Vehicles** are filtered by classname prefix at mod level. Per-faction options match the config `faction` property instead, because CUP encodes faction as a classname *suffix* on vehicles (`CUP_O_T55_TKA`) where a prefix test would fail. A per-faction filter matching nothing falls back to the mod-level prefix filter.
+- Left at the default, behaviour is identical to before.
+
+> **Overlap to be aware of:** with a specific enemy gear faction selected, `HOSTILE_FACTION` no longer decides which infantry spawn. It continues to drive enemy air and artillery assets.
+
+#### Enemies keep their default loadouts
+The loot-driven re-arm is **removed entirely** from `spawnInfantry.sqf`, `spawnSquad.sqf`, `airborneWave.sqf` and `specSwticharooWave.sqf`, and the `LOOT_REARM_ENEMIES` global is gone. An AT soldier keeps his launcher, a machinegunner his MG.
+
+`RANDOM_WEAPONS` now defaults to **No** for the same reason — it randomised primaries independently and would otherwise defeat the point. Set it to Yes for the old mixed-weapons behaviour; note it draws from the **loot** pool, not the enemy gear pool.
+
+#### `FRIENDLY_FACTION` kept
+Keimo asked for it to be removed, but it is not a loot parameter — it is what makes friendly paratroops Finnish and puts the C-160 Transall overhead. Left untouched.
+
+#### New defaults
+
+| Setting | Was | Now |
+|---|---|---|
+| Point hitmarkers on HUD | Yes | No |
+| Loot distribution | Every second building | Every third building |
+| Loot density | Every second location | Every third location |
+| Points for finding satellite dish | 1000 | 0 |
+| Points for the Collect Points pickup | 2000 | 500 |
+| Points per kill | 100 | 50 |
+| Points per hit | 20 | 0 |
+| Damage bonus points | 20 | 0 |
+| Randomize hostile weapons | Yes | No |
+
+> **Economy note:** these defaults cut point income to roughly a quarter while support prices are unchanged, so supports take noticeably longer to afford. Raise the scoring parameters in the lobby if it proves too tight.
+
+#### Versioning and server layout
+- A `VERSION` file was added to the repo; the server names each mission folder after it (`DynamicBulwarksFDFK_v1_1_1_20260818.<terrain>`), and the version shows in the lobby as `dynamicBulwarks v1.1.1`.
+- The nightly deploy script now reads `terrains.txt` and **auto-clones a mission for any terrain that has no folder yet**. The server hosts **26 terrains**: the original five plus Livonia (Enoch), Ruha, and 19 CUP terrains.
+- CUP (Terrains Core, Terrains Maps, Maps 2.0, Weapons, Units, Vehicles) and the Ruha terrain were added to the server mod set. **Clients need these mods for the CUP/Ruha maps and the CUP faction options.**
+
+---
+
 ### [Aug 13, 2026] C-160 supply drops, and fixes from the first NFCW play test
 **Commits:** aed8695, f00f3a1 | **Authors:** samuliel, claude
 
